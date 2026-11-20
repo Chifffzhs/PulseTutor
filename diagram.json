@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "author": "PulseTutor",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": -130,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "tempo",
+      "top": 60,
+      "left": 350,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "tap",
+      "top": 165,
+      "left": 330,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "tapPull",
+      "top": 222,
+      "left": 435,
+      "attrs": {
+        "value": "1500"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "sclPull",
+      "top": -178,
+      "left": 300,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "sdaPull",
+      "top": -150,
+      "left": 300,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic",
+      "top": -160,
+      "left": -270,
+      "attrs": {
+        "channelNames": "LD4,SCL,SDA,TX,TAP,ADC_STROBE,D6,D7"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "imu:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "imu:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "imu:AD0",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "imu:SCL",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "imu:SDA",
+      "green",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "sclPull:1",
+      "red",
+      []
+    ],
+    [
+      "sclPull:2",
+      "imu:SCL",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "sdaPull:1",
+      "red",
+      []
+    ],
+    [
+      "sdaPull:2",
+      "imu:SDA",
+      "green",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "tempo:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "tempo:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA0",
+      "tempo:SIG",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "tap:1.l",
+      "red",
+      []
+    ],
+    [
+      "nucleo:PB0",
+      "tap:2.l",
+      "violet",
+      []
+    ],
+    [
+      "tap:2.r",
+      "tapPull:1",
+      "violet",
+      []
+    ],
+    [
+      "tapPull:2",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "logic:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA5",
+      "logic:D0",
+      "yellow",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "logic:D1",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "logic:D2",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "logic:D3",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB0",
+      "logic:D4",
+      "violet",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
