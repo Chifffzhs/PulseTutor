@@ -68,7 +68,7 @@
       "top": -160,
       "left": -270,
       "attrs": {
-        "channelNames": "LD4,SCL,SDA,TX,TAP,ADC_STROBE,D6,D7"
+        "channelNames": "LD4,SCL,SDA,TX,TAP,ADC_STROBE,TAP_ACCEPT,D7"
       }
     }
   ],
@@ -215,6 +215,18 @@
       "nucleo:PB0",
       "logic:D4",
       "violet",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "logic:D5",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PA4",
+      "logic:D6",
+      "purple",
       []
     ]
   ],

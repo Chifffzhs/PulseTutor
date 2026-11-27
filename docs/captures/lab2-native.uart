@@ -1,0 +1,29 @@
+SELF gpio=0 adc=ok code=2050 imu=ok id=68 data=ok xyz=0,0,1000
+IMU available=1 cause=ok t_ms=38
+S t=262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=128,12,25 miss=0,0,0 err=0,0 drop=0
+S t=512 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=253,25,50 miss=0,0,0 err=0,0 drop=0
+S t=762 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=378,37,75 miss=0,0,0 err=0,0 drop=0
+S t=1012 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=503,50,100 miss=0,0,0 err=0,0 drop=0
+S t=1262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=628,62,125 miss=0,0,0 err=0,0 drop=0
+S t=1512 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=753,75,150 miss=0,0,0 err=0,0 drop=0
+NACK addr=69 status=nack
+S t=1762 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=878,87,175 miss=0,0,0 err=0,0 drop=0
+S t=2012 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1003,100,200 miss=0,0,0 err=0,0 drop=0
+S t=2262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1128,112,225 miss=0,0,0 err=0,0 drop=0
+S t=2512 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1253,125,250 miss=0,0,0 err=0,0 drop=0
+S t=2762 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1378,137,275 miss=0,0,0 err=0,0 drop=0
+S t=3012 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1503,150,300 miss=0,0,0 err=0,0 drop=0
+S t=3262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1628,162,325 miss=0,0,0 err=0,0 drop=0
+PROBE addr=68 id=68 status=ok
+S t=3512 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1752,175,350 miss=1,0,0 err=0,0 drop=0
+S t=3762 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=1877,187,375 miss=1,0,0 err=0,0 drop=0
+S t=4012 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2002,200,400 miss=1,0,0 err=0,0 drop=0
+S t=4262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2127,212,425 miss=1,0,0 err=0,0 drop=0
+S t=4512 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2252,225,450 miss=1,0,0 err=0,0 drop=0
+S t=4762 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2377,237,475 miss=1,0,0 err=0,0 drop=0
+S t=5012 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2502,250,500 miss=1,0,0 err=0,0 drop=0
+S t=5262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2627,262,525 miss=1,0,0 err=0,0 drop=0
+S t=5512 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2752,275,550 miss=1,0,0 err=0,0 drop=0
+S t=5762 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=2877,287,575 miss=1,0,0 err=0,0 drop=0
+S t=6012 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=3002,300,600 miss=1,0,0 err=0,0 drop=0
+S t=6262 raw=2050 med=2050 bpm=105 xyz=0,0,1000 move=0 imu=ok tap=0 n=3127,312,625 miss=1,0,0 err=0,0 drop=0

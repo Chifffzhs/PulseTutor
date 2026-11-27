@@ -3,4 +3,4 @@ version = 1
 firmware = 'firmware/build/firmware.hex'
 elf = 'firmware/build/firmware.elf'
 vcdFile = 'firmware/build/wokwi.vcd'
-rfc2217ServerPort = 48736
+rfc2217ServerPort = 48737

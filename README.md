@@ -7,4 +7,10 @@
 - [Вимоги та критерії перевірки](docs/PRD.md)
 - [Компоненти й призначення контактів](docs/hardware-components.md)
 
-Для ЛР1 виконайте `make build` з кореня проєкту. Відкрийте цю папку у VS Code й виконайте **Wokwi: Start Simulator**. Wokwi завантажує HEX і використовує ELF для символів. У серійному моніторі очікуються `PulseTutor BOOT`, стан перевірки адреси `0x68` та записи `tick` з міткою часу і поточним станом LD4. Сигнал LD4 перемикається щосекунди. Команда **Wokwi: Stop Simulator** зберігає VCD у `firmware/build/wokwi.vcd`.
+Для ЛР2 виконайте `make build` з кореня проєкту. Відкрийте цю папку у VS Code й виконайте **Wokwi: Start Simulator**. У терміналі з’являться `SELF` і періодичні рядки `S` з ADC, BPM, прискоренням та лічильниками. Команди `PROBE` і `NACK` повторюють перевірку ID і навмисне звернення за відсутньою адресою. Після **Wokwi: Stop Simulator** запис сигналів доступний у `firmware/build/wokwi.vcd`.
+
+- [Підключення стенда](docs/pinout.md)
+- [Архітектура і версії залежностей](docs/architecture.md)
+- [Записи ЛР2](docs/captures/README.md)
+- `make test sanitize` — тести на хості з перевіркою залежностей шарів.
+- `python3 tests/stimulus/prepare.py --clang /шлях/до/wasi-sdk/bin/clang` — зібрати стенд із відтворюваними сигналами. Для запуску вибрати `firmware/build/sensor-stimulus/wokwi.toml` через **Wokwi: Select Config File**.

@@ -37,6 +37,10 @@ BUILD_DIR = build
 # C sources
 C_SOURCES =  \
 Core/Src/main.c \
+App/pt_inputs.c \
+Devices/pt_imu.c \
+Platform/pt_lab2.c \
+Platform/pt_i2c_gpio.c \
 Core/Src/stm32c0xx_it.c \
 Core/Src/stm32c0xx_hal_msp.c \
 Core/Src/syscalls.c \
@@ -117,6 +121,9 @@ AS_INCLUDES =
 # C includes
 C_INCLUDES =  \
 -ICore/Inc \
+-IApp \
+-IDevices \
+-IPlatform \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
@@ -193,3 +200,7 @@ clean:
 -include $(wildcard $(BUILD_DIR)/*.d)
 
 # *** EOF ***
+
+$(addprefix $(BUILD_DIR)/,main.o pt_inputs.o pt_imu.o pt_lab2.o pt_i2c_gpio.o): CFLAGS += -Wextra
+
+$(BUILD_DIR)/pt_i2c_gpio.o: CFLAGS += -O2

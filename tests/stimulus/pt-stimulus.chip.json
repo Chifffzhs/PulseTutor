@@ -1,0 +1,5 @@
+{
+  "name": "PulseTutor sensor stimulus",
+  "author": "PulseTutor",
+  "pins": ["TAP", "TEMPO", "SCL", "SDA", "GND", "FAULT"]
+}

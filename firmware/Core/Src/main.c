@@ -22,10 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
-#include <stdio.h>
-
-#define MPU6050_ADDRESS (0x68U << 1)
-#define HEARTBEAT_PERIOD_MS 1000U
+#include "pt_lab2.h"
 
 /* USER CODE END Includes */
 
@@ -68,16 +65,6 @@ static void MX_USART2_UART_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-int __io_putchar(int ch)
-{
-  uint8_t byte = (uint8_t)ch;
-  if (HAL_UART_Transmit(&huart2, &byte, 1, 20U) != HAL_OK)
-  {
-    return EOF;
-  }
-  return ch;
-}
-
 /* USER CODE END 0 */
 
 /**
@@ -113,30 +100,16 @@ int main(void)
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("PulseTutor BOOT board=C031C6 uart=115200 adc=ready\r\n");
-  HAL_StatusTypeDef probe = HAL_I2C_IsDeviceReady(&hi2c1, MPU6050_ADDRESS, 1U, 20U);
-  printf("I2C addr=0x68 ack=%u status=%u\r\n", probe == HAL_OK, (unsigned)probe);
-  uint32_t next_tick = HAL_GetTick() + HEARTBEAT_PERIOD_MS;
-  unsigned long sequence = 0;
-  unsigned led = 0;
+  pt_lab2_run(&hadc1, &hi2c1, &huart2);
 
   /* USER CODE END 2 */
 
-  /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    uint32_t now = HAL_GetTick();
-    if ((int32_t)(now - next_tick) >= 0)
-    {
-      led ^= 1U;
-      HAL_GPIO_WritePin(Led_GPIO_Port, Led_Pin, led ? GPIO_PIN_SET : GPIO_PIN_RESET);
-      printf("tick %lu t_ms=%lu led=%u\r\n", ++sequence, (unsigned long)now, led);
-      next_tick += HEARTBEAT_PERIOD_MS;
-    }
   }
   /* USER CODE END 3 */
 }
@@ -320,12 +293,18 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
   HAL_GPIO_Init(Led_GPIO_Port, &GPIO_InitStruct);
 
-  /* PulseTutor inputs. No sensor sampling during bring-up. */
+  /* PulseTutor button, ADC input and measurement outputs. */
   GPIO_InitStruct.Pin = GPIO_PIN_0;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
   GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1 | GPIO_PIN_4, GPIO_PIN_RESET);
+  GPIO_InitStruct.Pin = GPIO_PIN_1 | GPIO_PIN_4;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* EXTI interrupt init*/
