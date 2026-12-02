@@ -38,8 +38,11 @@ BUILD_DIR = build
 C_SOURCES =  \
 Core/Src/main.c \
 App/pt_inputs.c \
+App/pt_round.c \
+App/pt_journal.c \
 Devices/pt_imu.c \
-Platform/pt_lab2.c \
+Platform/pt_lab3.c \
+Platform/pt_board3.c \
 Platform/pt_i2c_gpio.c \
 Core/Src/stm32c0xx_it.c \
 Core/Src/stm32c0xx_hal_msp.c \
@@ -175,7 +178,7 @@ $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
 
-$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) Makefile
+$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) Makefile $(LDSCRIPT)
 	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
 	$(SZ) $@
 
@@ -201,6 +204,9 @@ clean:
 
 # *** EOF ***
 
-$(addprefix $(BUILD_DIR)/,main.o pt_inputs.o pt_imu.o pt_lab2.o pt_i2c_gpio.o): CFLAGS += -Wextra
+$(addprefix $(BUILD_DIR)/,main.o pt_inputs.o pt_imu.o pt_lab3.o pt_board3.o pt_round.o pt_journal.o pt_i2c_gpio.o): CFLAGS += -Wextra
 
 $(BUILD_DIR)/pt_i2c_gpio.o: CFLAGS += -O2
+
+$(addprefix $(BUILD_DIR)/,pt_lab3.o pt_board3.o pt_round.o pt_journal.o): CFLAGS += -O2 -fstack-usage
+LDFLAGS += -Wl,--print-memory-usage

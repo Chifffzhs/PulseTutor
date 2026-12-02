@@ -68,7 +68,7 @@
       "top": -160,
       "left": -270,
       "attrs": {
-        "channelNames": "LD4,SCL,SDA,TX,TAP,ADC_STROBE,TAP_ACCEPT,D7"
+        "channelNames": "CUE,IMU,FLASH,TX,TAP,ADC,TAP_ACCEPT,RX"
       }
     }
   ],
@@ -194,18 +194,6 @@
       []
     ],
     [
-      "nucleo:PB8",
-      "logic:D1",
-      "blue",
-      []
-    ],
-    [
-      "nucleo:PB9",
-      "logic:D2",
-      "green",
-      []
-    ],
-    [
       "nucleo:PA2",
       "logic:D3",
       "purple",
@@ -227,6 +215,24 @@
       "nucleo:PA4",
       "logic:D6",
       "purple",
+      []
+    ],
+    [
+      "nucleo:PB1",
+      "logic:D1",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PB2",
+      "logic:D2",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA3",
+      "logic:D7",
+      "gray",
       []
     ]
   ],

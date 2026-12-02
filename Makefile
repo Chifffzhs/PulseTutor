@@ -31,3 +31,24 @@ sanitize: check-layers
 	mkdir -p "$(HOST_BUILD)"
 	$(HOST_CC) $(HOST_FLAGS) -fsanitize=address,undefined $(HOST_SOURCES) -o "$(HOST_BUILD)/test_sanitize"
 	"$(HOST_BUILD)/test_sanitize"
+
+ROUND_SOURCES = firmware/App/pt_round.c firmware/App/pt_inputs.c
+JOURNAL_SOURCES = firmware/App/pt_journal.c
+
+.PHONY: test-product sanitize-product
+test: test-product
+sanitize: sanitize-product
+
+test-product:
+	mkdir -p "$(HOST_BUILD)"
+	$(HOST_CC) $(HOST_FLAGS) tests/test_round.c $(ROUND_SOURCES) -o "$(HOST_BUILD)/test_round"
+	"$(HOST_BUILD)/test_round"
+	$(HOST_CC) $(HOST_FLAGS) tests/test_journal.c $(JOURNAL_SOURCES) -o "$(HOST_BUILD)/test_journal"
+	"$(HOST_BUILD)/test_journal"
+
+sanitize-product:
+	mkdir -p "$(HOST_BUILD)"
+	$(HOST_CC) $(HOST_FLAGS) -fsanitize=address,undefined tests/test_round.c $(ROUND_SOURCES) -o "$(HOST_BUILD)/sanitize_round"
+	"$(HOST_BUILD)/sanitize_round"
+	$(HOST_CC) $(HOST_FLAGS) -fsanitize=address,undefined tests/test_journal.c $(JOURNAL_SOURCES) -o "$(HOST_BUILD)/sanitize_journal"
+	"$(HOST_BUILD)/sanitize_journal"
