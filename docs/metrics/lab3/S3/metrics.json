@@ -1,0 +1,108 @@
+{
+  "adc_imu_trace": {
+    "adc": {
+      "width_us": {
+        "n": 8185,
+        "min": 57.225,
+        "avg": 59.4492211362248,
+        "p99": 61.825,
+        "max": 73.275
+      },
+      "jitter_us": {
+        "n": 8184,
+        "min": -4809.825000000001,
+        "avg": -0.49810606060616375,
+        "p99": 2215.5499999999993,
+        "max": 5463.125
+      }
+    },
+    "imu": {
+      "width_us": {
+        "n": 16368,
+        "min": 2364.05,
+        "avg": 2368.760004276637,
+        "p99": 2370.55,
+        "max": 5179.325
+      },
+      "jitter_us": {
+        "n": 16367,
+        "min": -4859.05,
+        "avg": -0.21400378811057738,
+        "p99": 2663.7250000000004,
+        "max": 5556.025
+      }
+    }
+  },
+  "tap_latency_us": {
+    "n": 105,
+    "min": 11420.1,
+    "avg": 13932.777857142857,
+    "p99": 18142.425,
+    "max": 19415.65
+  },
+  "tap_mcu_ms": {
+    "n": 72,
+    "min": 12,
+    "avg": 12.194444444444445,
+    "p99": 15,
+    "max": 15
+  },
+  "raw_taps": 105,
+  "pin_accepts": 105,
+  "cue_pulse_us": {
+    "n": 180,
+    "min": 40961.4,
+    "avg": 44902.40597222222,
+    "p99": 48067.5,
+    "max": 48236.25
+  },
+  "cue_error_ms": {
+    "n": 75,
+    "min": 0,
+    "avg": 0.08,
+    "p99": 2,
+    "max": 2
+  },
+  "cue_missing_edge": 0,
+  "flash_pulse_us": {
+    "n": 15,
+    "min": 2564.175,
+    "avg": 2746.7066666666665,
+    "p99": 2927.05,
+    "max": 2927.05
+  },
+  "status_reply_us": {
+    "n": 64,
+    "min": 848,
+    "avg": 39497.1875,
+    "p99": 56950,
+    "max": 56950
+  },
+  "busy_permille": {
+    "n": 32,
+    "min": 325,
+    "avg": 353.9375,
+    "p99": 384,
+    "max": 384
+  },
+  "history": {
+    "score_rows": 120,
+    "complete_exports": 30,
+    "complete_rows": 1920,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "overlap": {
+    "exports": 30,
+    "decoded_lines": 2447,
+    "framing_errors": 0,
+    "in_export_latency_us": {
+      "n": 35,
+      "min": 11871.525,
+      "avg": 14984.889285714286,
+      "p99": 19415.65,
+      "max": 19415.65
+    }
+  }
+}

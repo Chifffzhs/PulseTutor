@@ -1,0 +1,78 @@
+BOOT fw=pt-lab3-r2 board=C031C6 storage=1 records=8 t_ms=84
+IMU t_ms=110 available=1 cause=ok
+HEART t_ms=5084 records=8 imu=1 tap_miss=251 cue_miss=672 adc_miss=0 imu_miss=0 busy_pm=330 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=85 beat=0 due_ms=5265 at_ms=5265 edge=1
+CUE id=85 beat=1 due_ms=5836 at_ms=5836 edge=1
+CUE id=85 beat=2 due_ms=6408 at_ms=6408 edge=1
+CUE id=85 beat=3 due_ms=6979 at_ms=6979 edge=1
+TAP edge=7468 accepted=7480
+CUE id=85 beat=4 due_ms=7551 at_ms=7552 edge=1
+TAP edge=8108 accepted=8120
+CUE id=85 beat=5 due_ms=8122 at_ms=8123 edge=1
+CUE id=85 beat=6 due_ms=8694 at_ms=8694 edge=1
+TAP edge=8696 accepted=8708
+CUE id=85 beat=7 due_ms=9265 at_ms=9265 edge=1
+TAP edge=9282 accepted=9294
+CUE id=85 beat=8 due_ms=9836 at_ms=9836 edge=1
+TAP edge=9923 accepted=9936
+HEART t_ms=10084 records=8 imu=1 tap_miss=417 cue_miss=1455 adc_miss=0 imu_miss=0 busy_pm=392 ore=0 rx_drop=0 out_drop=0
+CUE id=85 beat=9 due_ms=10408 at_ms=10408 edge=1
+MOTION id=85 mask=64 t_ms=10922
+TAP edge=10916 accepted=10928
+CUE id=85 beat=10 due_ms=10979 at_ms=10979 edge=1
+CUE id=85 beat=11 due_ms=11551 at_ms=11553 edge=1
+TAP edge=11608 accepted=11620
+ERASE page=14 status=0 first_word_slot1_before=50545531 after=50545531 fault=ffffffff
+STORE id=85 ok=1 time_us=5574 offset=40 op=1 status=0 flags=0
+85,1,-83,EARLY,105,0
+85,2,-14,ON,105,0
+85,3,2,ON,105,0
+85,4,17,ON,105,0
+85,5,87,LATE,105,0
+85,6,,MISS,105,0
+85,7,,MOTION,105,1
+85,8,57,LATE,105,0
+SUMMARY id=85 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=43.33 saved=1
+OK START
+CUE id=86 beat=0 due_ms=11957 at_ms=11957 edge=1
+CUE id=86 beat=1 due_ms=12528 at_ms=12528 edge=1
+CUE id=86 beat=2 due_ms=13100 at_ms=13100 edge=1
+CUE id=86 beat=3 due_ms=13671 at_ms=13672 edge=1
+TAP edge=14160 accepted=14172
+CUE id=86 beat=4 due_ms=14243 at_ms=14243 edge=1
+TAP edge=14800 accepted=14812
+CUE id=86 beat=5 due_ms=14814 at_ms=14814 edge=1
+HEART t_ms=15084 records=8 imu=1 tap_miss=605 cue_miss=2256 adc_miss=0 imu_miss=0 busy_pm=395 ore=0 rx_drop=0 out_drop=0
+CUE id=86 beat=6 due_ms=15386 at_ms=15386 edge=1
+TAP edge=15388 accepted=15400
+CUE id=86 beat=7 due_ms=15957 at_ms=15957 edge=1
+TAP edge=15972 accepted=15984
+CUE id=86 beat=8 due_ms=16528 at_ms=16528 edge=1
+TAP edge=16614 accepted=16626
+CUE id=86 beat=9 due_ms=17100 at_ms=17100 edge=1
+TAP edge=17608 accepted=17620
+MOTION id=86 mask=64 t_ms=17623
+CUE id=86 beat=10 due_ms=17671 at_ms=17673 edge=1
+CUE id=86 beat=11 due_ms=18243 at_ms=18243 edge=1
+TAP edge=18300 accepted=18312
+STORE id=86 ok=0 time_us=1119 offset=40 op=1 status=0 flags=0
+86,1,-83,EARLY,105,0
+86,2,-14,ON,105,0
+86,3,2,ON,105,0
+86,4,15,ON,105,0
+86,5,86,LATE,105,0
+86,6,,MISS,105,0
+86,7,,MOTION,105,1
+86,8,57,LATE,105,0
+SUMMARY id=86 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=42.83 saved=0
+STAT name=tap n=8468 min_us=30 avg_us=35 max_us=958
+STAT name=cue n=15468 min_us=57 avg_us=102 max_us=1425
+STAT name=adc n=920 min_us=119 avg_us=147 max_us=151
+STAT name=imu n=1839 min_us=2522 avg_us=2624 max_us=5313
+STAT name=cmd n=18 min_us=17 avg_us=33 max_us=147
+STAT name=store n=2 min_us=1119 avg_us=3346 max_us=5574
+STAT name=tx n=2843 min_us=21 avg_us=22 max_us=25
+STAT name=loop n=98135 min_us=94 avg_us=169 max_us=8781
+MEM msp_peak=1284 boot_adc_ms=85 boot_imu_ms=95
+JITTER tap=-1689,7846 cue=-815,7845 adc=-2122,2369 imu=-5889,7805

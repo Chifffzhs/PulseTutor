@@ -1,0 +1,80 @@
+{
+  "adc_imu_trace": {
+    "adc": {
+      "width_us": {
+        "n": 3283,
+        "min": 59.175,
+        "avg": 59.35061681388974,
+        "p99": 59.35,
+        "max": 61.825
+      },
+      "jitter_us": {
+        "n": 3282,
+        "min": -2268.125,
+        "avg": -0.6747410115783081,
+        "p99": 90.32500000000073,
+        "max": 2161.2750000000015
+      }
+    },
+    "imu": {
+      "width_us": {
+        "n": 6564,
+        "min": 2364.95,
+        "avg": 2367.4769424131623,
+        "p99": 2368.95,
+        "max": 5179.325
+      },
+      "jitter_us": {
+        "n": 6563,
+        "min": -506.0750000000007,
+        "avg": -0.21699299101079522,
+        "p99": 207.02499999999964,
+        "max": 396.2999999999993
+      }
+    }
+  },
+  "tap_latency_us": {
+    "n": 0
+  },
+  "tap_mcu_ms": {
+    "n": 0
+  },
+  "raw_taps": 0,
+  "pin_accepts": 0,
+  "cue_pulse_us": {
+    "n": 0
+  },
+  "cue_error_ms": {
+    "n": 0
+  },
+  "cue_missing_edge": 0,
+  "flash_pulse_us": {
+    "n": 0
+  },
+  "status_reply_us": {
+    "n": 0
+  },
+  "busy_permille": {
+    "n": 13,
+    "min": 325,
+    "avg": 325.2307692307692,
+    "p99": 326,
+    "max": 326
+  },
+  "history": {
+    "score_rows": 0,
+    "complete_exports": 0,
+    "complete_rows": 0,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "overlap": {
+    "exports": 0,
+    "decoded_lines": 25,
+    "framing_errors": 0,
+    "in_export_latency_us": {
+      "n": 0
+    }
+  }
+}

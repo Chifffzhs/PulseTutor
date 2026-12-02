@@ -1,0 +1,25 @@
+BOOT fw=pt-lab3-r2 board=C031C6 storage=1 records=0 t_ms=3
+IMU t_ms=29 available=1 cause=ok
+HEART t_ms=5003 records=0 imu=1 tap_miss=220 cue_miss=652 adc_miss=0 imu_miss=0 busy_pm=326 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=10003 records=0 imu=1 tap_miss=439 cue_miss=1302 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=15003 records=0 imu=1 tap_miss=674 cue_miss=1953 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=20003 records=0 imu=1 tap_miss=894 cue_miss=2597 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=25003 records=0 imu=1 tap_miss=1121 cue_miss=3249 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=30003 records=0 imu=1 tap_miss=1348 cue_miss=3899 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=35003 records=0 imu=1 tap_miss=1538 cue_miss=4545 adc_miss=0 imu_miss=0 busy_pm=326 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=40003 records=0 imu=1 tap_miss=1755 cue_miss=5195 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=45003 records=0 imu=1 tap_miss=1961 cue_miss=5831 adc_miss=0 imu_miss=0 busy_pm=326 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=50003 records=0 imu=1 tap_miss=2187 cue_miss=6484 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=55003 records=0 imu=1 tap_miss=2410 cue_miss=7135 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=60003 records=0 imu=1 tap_miss=2638 cue_miss=7784 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=65003 records=0 imu=1 tap_miss=2864 cue_miss=8435 adc_miss=0 imu_miss=0 busy_pm=325 ore=0 rx_drop=0 out_drop=0
+STAT name=tap n=29652 min_us=30 avg_us=34 max_us=37
+STAT name=cue n=56599 min_us=58 avg_us=61 max_us=68
+STAT name=adc n=3253 min_us=121 avg_us=147 max_us=150
+STAT name=imu n=6504 min_us=2473 avg_us=2492 max_us=5266
+STAT name=cmd n=6 min_us=18 avg_us=22 max_us=43
+STAT name=store n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tx n=1693 min_us=20 avg_us=21 max_us=24
+STAT name=loop n=378066 min_us=94 avg_us=154 max_us=5514
+MEM msp_peak=952 boot_adc_ms=5 boot_imu_ms=14
+JITTER tap=-1453,3532 cue=-818,4532 adc=-2269,2160 imu=-202,395

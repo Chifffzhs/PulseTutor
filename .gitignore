@@ -2,3 +2,4 @@
 firmware/build/
 wokwi.vcd
 *.swp
+/capture.vcd
