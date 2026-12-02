@@ -1,0 +1,10 @@
+{
+  "name": "PulseTutor round stimulus",
+  "author": "PulseTutor",
+  "pins": ["CUE", "TAP", "TEMPO", "SCL", "SDA", "GND"],
+  "controls": [
+    {"id": "tempoBpm", "label": "Tempo", "type": "range", "min": 60, "max": 150, "step": 1},
+    {"id": "faultMs", "label": "IMU disconnect at (ms)", "type": "range", "min": 0, "max": 600000, "step": 1},
+    {"id": "faultDuration", "label": "IMU outage (ms)", "type": "range", "min": 0, "max": 5000, "step": 1}
+  ]
+}
