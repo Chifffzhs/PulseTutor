@@ -14,3 +14,4 @@
 - [Записи ЛР2](docs/captures/README.md)
 - `make test sanitize` — тести на хості з перевіркою залежностей шарів.
 - `python3 tests/stimulus/prepare.py --clang /шлях/до/wasi-sdk/bin/clang` — зібрати стенд із відтворюваними сигналами. Для запуску вибрати `firmware/build/sensor-stimulus/wokwi.toml` через **Wokwi: Select Config File**.
+- [Лабораторна робота 3](docs/lab3/report.pdf) · [результати](docs/lab3-report.md) · [прошивка](docs/lab3/measured/firmware.elf)
