@@ -23,12 +23,14 @@ static const Stimulus sequence[] = {
 static struct {
     timer_t timer;
     pin_t tap;
+    pin_t tempo;
     uint64_t first_cue_ns;
     unsigned led_count;
     unsigned bpm;
     unsigned next_input;
     uint32_t fault_start;
     uint32_t fault_duration;
+    uint32_t switch_tempo;
     int16_t x;
     uint16_t sampled_x;
     uint8_t reg;
@@ -70,6 +72,10 @@ static void cue_edge(void *context, pin_t pin, uint32_t level)
     uint64_t now = get_sim_nanos();
     unsigned since_previous = (unsigned)((now - bench.first_cue_ns) / 1000000U);
     if (bench.led_count != 0U && since_previous < (unsigned)(bench.led_count * 60000U / bench.bpm + 260U)) {
+        unsigned alternate = attr_read(bench.switch_tempo);
+        if (bench.led_count == 5U && alternate >= 60U && alternate <= 150U) {
+            pin_dac_write(bench.tempo, (float)(alternate - 60U) / 18.0f);
+        }
         bench.led_count = (bench.led_count + 1U) % (COUNT_IN + SLOTS);
         return;
     }
@@ -127,7 +133,9 @@ void chip_init(void)
     bench.tap = pin_init("TAP", OUTPUT_LOW);
     unsigned tempo = attr_read(attr_init("tempoBpm", DEFAULT_BPM));
     bench.bpm = tempo >= 60U && tempo <= 150U ? tempo : DEFAULT_BPM;
-    pin_dac_write(pin_init("TEMPO", ANALOG), (float)(bench.bpm - 60U) / 18.0f);
+    bench.tempo = pin_init("TEMPO", ANALOG);
+    pin_dac_write(bench.tempo, (float)(bench.bpm - 60U) / 18.0f);
+    bench.switch_tempo = attr_init("switchTempo", 0U);
     bench.fault_start = attr_init("faultMs", 0);
     bench.fault_duration = attr_init("faultDuration", 0);
     const timer_config_t timer = {.callback = emit_input};

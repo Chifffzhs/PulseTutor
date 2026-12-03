@@ -1,5 +1,6 @@
 """Compare PulseTutor's UART measurements with analyzer transitions."""
 import argparse
+from bisect import bisect_left, bisect_right
 import json
 from pathlib import Path
 import re
@@ -79,6 +80,63 @@ def history_integrity(lines):
     }
 
 
+def uart_lines(trace):
+    """Decode 115200 8N1 at the centre of each bit using VCD nanoseconds."""
+    times, levels = zip(*trace)
+    period = 1e9 / 115200
+    state = bisect_left(times, 0)
+    buffer = bytearray()
+    start = 0
+    next_frame = -1
+    lines = []
+    errors = 0
+    while state < len(times):
+        timestamp = times[state]
+        if state == 0 or levels[state] or not levels[state - 1] or timestamp < next_frame:
+            state += 1
+            continue
+        bits = [levels[bisect_right(times, timestamp + (bit + 0.5) * period) - 1] for bit in range(10)]
+        if bits[0] or not bits[-1]:
+            errors += 1
+            state += 1
+            continue
+        value = sum(level << bit for bit, level in enumerate(bits[1:9]))
+        if not buffer:
+            start = timestamp
+        buffer.append(value)
+        if value == 10:
+            lines.append((start, timestamp + 10 * period, buffer.decode(errors="replace").strip()))
+            buffer.clear()
+        next_frame = timestamp + 9.5 * period
+        state += 1
+    return lines, errors
+
+
+def export_taps(trace):
+    lines, errors = uart_lines(trace["TX"])
+    spans = []
+    opened = None
+    for start, end, line in lines:
+        if line == "HISTORY BEGIN":
+            opened = start
+        elif line == "HISTORY END" and opened is not None:
+            spans.append((opened, end))
+            opened = None
+    input_edges = [stamp for stamp, level in trace["TAP"] if level]
+    accepted = [stamp for stamp, _ in trace["TAP_ACCEPT"] if stamp]
+    index = 0
+    latency = []
+    for stamp in accepted:
+        while index + 1 < len(input_edges) and input_edges[index + 1] <= stamp:
+            index += 1
+        if input_edges:
+            edge = input_edges[index]
+            if edge <= stamp and any(begin <= edge <= end for begin, end in spans):
+                latency.append((stamp - edge) / 1000)
+    return {"exports": len(spans), "decoded_lines": len(lines), "framing_errors": errors,
+            "in_export_latency_us": summary(latency)}
+
+
 def measure(run):
     lines = (run / "nominal.uart").read_text().splitlines()
     trace = read_channels(run / "capture.vcd")
@@ -98,6 +156,7 @@ def measure(run):
         "cue_error_ms": summary(due_errors), "cue_missing_edge": sum(edge == "0" for _, _, edge in matches),
         "flash_pulse_us": summary(store_us), "status_reply_us": summary(status_us),
         "busy_permille": summary(high_load), "history": history_integrity(lines),
+        "overlap": export_taps(trace),
     }
 
 

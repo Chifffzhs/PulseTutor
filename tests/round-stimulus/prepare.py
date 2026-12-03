@@ -12,6 +12,7 @@ parser.add_argument("--clang", required=True, type=Path)
 parser.add_argument("--build", type=Path, default=root / "firmware/build")
 parser.add_argument("--port", type=int, default=48740)
 parser.add_argument("--tempo", type=int, choices=range(60, 151), default=105)
+parser.add_argument("--switch-tempo", type=int, choices=(0, *range(60, 151)), default=0)
 parser.add_argument("--name", default="round-stimulus")
 parser.add_argument("--fault-ms", type=int, default=0)
 parser.add_argument("--fault-duration", type=int, default=0)
@@ -41,6 +42,7 @@ diagram["parts"].append({
         "faultMs": str(options.fault_ms),
         "faultDuration": str(options.fault_duration),
         "tempoBpm": str(options.tempo),
+        "switchTempo": str(options.switch_tempo),
     },
 })
 table = {"imu:SCL":"bench:SCL", "imu:SDA":"bench:SDA", "imu:GND":"bench:GND",

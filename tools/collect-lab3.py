@@ -1,6 +1,7 @@
 """Drive one PulseTutor scenario and validate a continuous interval on the MCU clock."""
 
 import argparse
+from importlib import import_module
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,7 @@ import serial
 HEART = re.compile(r"HEART t_ms=(\d+) records=(\d+) imu=(\d+) tap_miss=(\d+) cue_miss=(\d+) "
                    r"adc_miss=(\d+) imu_miss=(\d+) busy_pm=(\d+) ore=(\d+) rx_drop=(\d+) out_drop=(\d+)")
 RESULT = re.compile(r"SUMMARY id=(\d+) .* saved=(\d+)")
+history_integrity = import_module("analyze-lab3").history_integrity
 
 def connect(port, timeout):
     deadline = monotonic() + timeout
@@ -48,6 +50,8 @@ class Scenario:
         self.attempt_end = -1
         self.stress_started = False
         self.prefill_timed_out = False
+        self.store_receipts = {}
+        self.accepted = 0
 
     def send(self, command):
         self.uart.write(command + b"\n")
@@ -69,11 +73,6 @@ class Scenario:
             self.send(b"HISTORY")
             self.next_history = now + 60000
 
-        if self.name == "S3" and self.stress_started and now >= self.next_history:
-            self.send(b"HISTORY")
-            self.uart.write(b"STATUS\n" * 30)
-            self.next_history = now + 4000
-
         # Every elapsed release starts at most one round. A missing response
         # cannot cause the driver to send repeated START commands in one slot.
         if not self.active and now >= self.next_attempt:
@@ -84,6 +83,13 @@ class Scenario:
             self.attempt_end = now + 16000
         elif self.active and now >= self.attempt_end:
             self.active = False
+
+        # Place the functional requests before the intentional flood so their
+        # response is measurable even when the UART ring reaches capacity.
+        if self.name == "S3" and self.stress_started and now >= self.next_history:
+            self.send(b"HISTORY")
+            self.uart.write(b"STATUS\n" * 30)
+            self.next_history = now + 4000
 
     def process(self, line):
         if line.startswith("BOOT "):
@@ -99,6 +105,11 @@ class Scenario:
         if line.startswith("ERR busy") or line.startswith("ERR inputs"):
             self.active = False
             self.start_rejected += 1
+        if line == "OK START":
+            self.accepted += 1
+        store = re.match(r"STORE id=(\d+) ok=(\d+) ", line)
+        if store:
+            self.store_receipts[int(store[1])] = bool(int(store[2]))
         result = RESULT.fullmatch(line)
         if result:
             self.completed.append({"id": int(result[1]), "saved": bool(int(result[2]))})
@@ -137,6 +148,11 @@ class Scenario:
                     break
 
             if self.completed_window():
+                if self.name == "S3":
+                    # A saturated RX ring can leave a partial final command.
+                    # Clear that line after the measurement window.
+                    self.send(b"")
+                    sleep(0.25)
                 self.send(b"STATS")
                 deadline = monotonic() + 8
                 while monotonic() < deadline:
@@ -158,6 +174,7 @@ class Scenario:
             "last_measured_heart_ms": self.last,
             "heartbeats": len(self.hearts),
             "starts_sent": self.starts_sent,
+            "starts_accepted": self.accepted,
             "prefill_timed_out": self.prefill_timed_out,
             "start_rejected": self.start_rejected,
             "completed_attempts": self.completed,
@@ -168,15 +185,27 @@ class Scenario:
         if self.hearts:
             keys = ("t_ms","records","imu","tap_miss","cue_miss","adc_miss","imu_miss","busy_pm","ore","rx_drop","out_drop")
             evidence["final_heartbeat"] = dict(zip(keys, self.hearts[-1]))
-        evidence["valid"] = bool(self.completed_window() and self.continuity and self.boot == 1)
+        ids = [row["id"] for row in self.completed]
+        evidence["window_valid"] = bool(self.completed_window() and self.continuity and self.boot == 1)
+        evidence["valid"] = evidence["window_valid"]
         if self.name == "S3":
             evidence["valid"] &= self.tap_count >= 30 and self.hist_rows > 0
         if self.name == "S2":
             minimum_attempts = max(1, self.duration // 30000 - 1)
-            evidence["valid"] &= (
-                self.readiness and len(self.completed) >= minimum_attempts
-                and all(row["saved"] for row in self.completed)
+            history = history_integrity((self.out / "nominal.uart").read_text().splitlines())
+            evidence["history_exam"] = history
+            evidence["crc_backed_saves"] = sum(
+                row["saved"] and self.store_receipts.get(row["id"], False) for row in self.completed
             )
+            evidence["save_sequence_valid"] = all(second == first + 1 for first, second in zip(ids, ids[1:]))
+            evidence["product_pass"] = (
+                self.readiness and len(self.completed) >= minimum_attempts
+                and evidence["save_sequence_valid"] and evidence["crc_backed_saves"] == len(self.completed)
+                and all(value == 0 for value in self.hearts[-1][8:11])
+                and history["complete_exports"] > 0
+                and history["ordered_unique_in_each_export"] and not history["mismatched_rows"]
+            )
+            evidence["valid"] &= evidence["product_pass"]
         return evidence
 
 
