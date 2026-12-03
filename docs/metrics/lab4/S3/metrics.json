@@ -1,0 +1,104 @@
+{
+  "adc_imu_trace": {
+    "adc": {
+      "width_us": {
+        "n": 7795,
+        "min": 55.95,
+        "avg": 61.58439063502245,
+        "p99": 73.45,
+        "max": 121.05
+      },
+      "jitter_us": {
+        "n": 7794,
+        "min": -9853.65,
+        "avg": -0.6988420579933293,
+        "p99": 1379.8499999999985,
+        "max": 9853.0
+      }
+    },
+    "imu": {
+      "width_us": {
+        "n": 14723,
+        "min": 4187.9,
+        "avg": 4516.961303742443,
+        "p99": 6034.4,
+        "max": 272905.1
+      },
+      "jitter_us": {
+        "n": 14722,
+        "min": -5109.95,
+        "avg": 588.0148756962363,
+        "p99": 1997.0249999999996,
+        "max": 354037.625
+      }
+    }
+  },
+  "tap_latency_us": {
+    "n": 105,
+    "min": 11507.525,
+    "avg": 12968.280952380952,
+    "p99": 13836.725,
+    "max": 14659.9
+  },
+  "tap_mcu_ms": {
+    "n": 105,
+    "min": 12,
+    "avg": 12.00952380952381,
+    "p99": 12,
+    "max": 13
+  },
+  "raw_taps": 105,
+  "pin_accepts": 105,
+  "cue_pulse_us": {
+    "n": 180,
+    "min": 43509.125,
+    "avg": 44904.32791666667,
+    "p99": 45099.2,
+    "max": 46583.875
+  },
+  "cue_error_ms": {
+    "n": 165,
+    "min": 0,
+    "avg": 0.012121212121212121,
+    "p99": 1,
+    "max": 1
+  },
+  "cue_missing_edge": 0,
+  "flash_pulse_us": {
+    "n": 15,
+    "min": 10023.05,
+    "avg": 10390.763333333332,
+    "p99": 10848.25,
+    "max": 10848.25
+  },
+  "status_reply_us": {
+    "n": 422,
+    "min": 117,
+    "avg": 25938.407582938387,
+    "p99": 58137,
+    "max": 61120
+  },
+  "busy_permille": {
+    "n": 31,
+    "min": 497,
+    "avg": 552.8709677419355,
+    "p99": 600,
+    "max": 600
+  },
+  "history": {
+    "score_rows": 120,
+    "complete_exports": 30,
+    "complete_rows": 1920,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "overlap": {
+    "exports": 30,
+    "decoded_lines": 3096,
+    "framing_errors": 0,
+    "in_export_latency_us": {
+      "n": 0
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "adc_imu_trace": {
+    "adc": {
+      "width_us": {
+        "n": 180280,
+        "min": 58.55,
+        "avg": 60.992432327490576,
+        "p99": 73.175,
+        "max": 138.175
+      },
+      "jitter_us": {
+        "n": 180279,
+        "min": -2777.2249999999985,
+        "avg": -0.42428610653487353,
+        "p99": 25.075000000000728,
+        "max": 2810.75
+      }
+    },
+    "imu": {
+      "width_us": {
+        "n": 359262,
+        "min": 4182.4,
+        "avg": 4314.9275736788195,
+        "p99": 5012.15,
+        "max": 166763.875
+      },
+      "jitter_us": {
+        "n": 359261,
+        "min": -5577.575,
+        "avg": 35.892806622482794,
+        "p99": 1.2999999999992724,
+        "max": 161104.2
+      }
+    }
+  },
+  "tap_latency_us": {
+    "n": 840,
+    "min": 12722.35,
+    "avg": 13433.69693452381,
+    "p99": 14800.25,
+    "max": 14812.975
+  },
+  "tap_mcu_ms": {
+    "n": 840,
+    "min": 12,
+    "avg": 12.051190476190476,
+    "p99": 13,
+    "max": 13
+  },
+  "raw_taps": 840,
+  "pin_accepts": 840,
+  "cue_pulse_us": {
+    "n": 1440,
+    "min": 44720.375,
+    "avg": 44994.209843749995,
+    "p99": 45056.7,
+    "max": 45078.45
+  },
+  "cue_error_ms": {
+    "n": 1440,
+    "min": 0,
+    "avg": 0.0,
+    "p99": 0,
+    "max": 0
+  },
+  "cue_missing_edge": 0,
+  "flash_pulse_us": {
+    "n": 120,
+    "min": 2081.875,
+    "avg": 8350.075833333332,
+    "p99": 16291.925,
+    "max": 16768.025
+  },
+  "status_reply_us": {
+    "n": 120,
+    "min": 54,
+    "avg": 469.8666666666667,
+    "p99": 907,
+    "max": 908
+  },
+  "busy_permille": {
+    "n": 721,
+    "min": 483,
+    "avg": 522.995839112344,
+    "p99": 624,
+    "max": 624
+  },
+  "history": {
+    "score_rows": 960,
+    "complete_exports": 60,
+    "complete_rows": 3712,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "overlap": {
+    "exports": 60,
+    "decoded_lines": 8415,
+    "framing_errors": 0,
+    "in_export_latency_us": {
+      "n": 0
+    }
+  }
+}

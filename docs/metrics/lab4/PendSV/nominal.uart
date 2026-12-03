@@ -1,0 +1,26 @@
+BOOT fw=pt-lab4 board=C031C6 storage=1 records=0 t_ms=4
+IMU t_ms=36 available=1 cause=ok
+HEART t_ms=5004 records=0 imu=1 tap_miss=0 cue_miss=1 adc_miss=0 imu_miss=0 busy_pm=496 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=10004 records=0 imu=1 tap_miss=0 cue_miss=3 adc_miss=0 imu_miss=0 busy_pm=496 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=15004 records=0 imu=1 tap_miss=0 cue_miss=5 adc_miss=0 imu_miss=0 busy_pm=496 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=20004 records=0 imu=1 tap_miss=0 cue_miss=7 adc_miss=0 imu_miss=0 busy_pm=496 ore=0 rx_drop=0 out_drop=0
+STAT name=tap n=10009 min_us=31 avg_us=32 max_us=47
+STAT name=cue n=20011 min_us=49 avg_us=53 max_us=71
+STAT name=adc n=1002 min_us=126 avg_us=141 max_us=167
+STAT name=imu n=2001 min_us=4187 avg_us=4195 max_us=9350
+STAT name=cmd n=6 min_us=16 avg_us=27 max_us=82
+STAT name=store n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tx n=0 min_us=0 avg_us=0 max_us=0
+STAT name=loop n=20024 min_us=227 avg_us=283 max_us=3168
+MEM msp_peak=676 boot_adc_ms=6 boot_imu_ms=26
+JITTER tap=-1089,1257 cue=-342,2255 adc=-2298,2307 imu=-2934,3004
+TASK name=Input prio=5 elapsed_us=7599134
+TASK name=IDLE prio=0 elapsed_us=6467859
+TASK name=Sensor prio=4 elapsed_us=6012965
+TASK name=Storage prio=2 elapsed_us=99
+KERNEL t_us=20083668 switches=42115 tick_hz=1000 tick_max_us=66 msp_peak=676
+STACK task=Input free_words=95
+STACK task=Sensor free_words=75
+STACK task=IDLE free_words=74
+STACK task=Storage free_words=207
+KERNEL t_us=20117027 switches=42169 tick_hz=1000 tick_max_us=66 msp_peak=676

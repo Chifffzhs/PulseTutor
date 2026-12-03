@@ -1,0 +1,79 @@
+{
+  "scenario": "S3",
+  "interval_ms": 150000,
+  "target_ms": 150000,
+  "boot_lines": 1,
+  "continuous": true,
+  "available_at_each_heart": true,
+  "first_measured_heart_ms": 5013,
+  "last_measured_heart_ms": 155013,
+  "heartbeats": 31,
+  "starts_sent": 13,
+  "starts_accepted": 11,
+  "prefill_timed_out": false,
+  "start_rejected": 0,
+  "completed_attempts": [
+    {
+      "id": 9,
+      "saved": true
+    },
+    {
+      "id": 10,
+      "saved": true
+    },
+    {
+      "id": 11,
+      "saved": true
+    },
+    {
+      "id": 12,
+      "saved": true
+    },
+    {
+      "id": 13,
+      "saved": true
+    },
+    {
+      "id": 14,
+      "saved": true
+    },
+    {
+      "id": 15,
+      "saved": true
+    },
+    {
+      "id": 16,
+      "saved": true
+    },
+    {
+      "id": 17,
+      "saved": true
+    },
+    {
+      "id": 18,
+      "saved": true
+    },
+    {
+      "id": 19,
+      "saved": true
+    }
+  ],
+  "tap_events": 77,
+  "status_lines": 522,
+  "history_rows": 1408,
+  "final_heartbeat": {
+    "t_ms": 155013,
+    "records": 8,
+    "imu": 1,
+    "tap_miss": 62000,
+    "cue_miss": 139502,
+    "adc_miss": 0,
+    "imu_miss": 108,
+    "busy_pm": 276,
+    "ore": 0,
+    "rx_drop": 2213,
+    "out_drop": 0
+  },
+  "window_valid": true,
+  "valid": true
+}

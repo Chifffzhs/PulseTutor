@@ -1,0 +1,63 @@
+{
+  "scenario": "S3",
+  "interval_ms": 75000,
+  "target_ms": 75000,
+  "boot_lines": 1,
+  "continuous": true,
+  "available_at_each_heart": true,
+  "first_measured_heart_ms": 5010,
+  "last_measured_heart_ms": 80010,
+  "heartbeats": 16,
+  "starts_sent": 8,
+  "starts_accepted": 8,
+  "prefill_timed_out": false,
+  "start_rejected": 0,
+  "completed_attempts": [
+    {
+      "id": 9,
+      "saved": true
+    },
+    {
+      "id": 10,
+      "saved": true
+    },
+    {
+      "id": 11,
+      "saved": true
+    },
+    {
+      "id": 12,
+      "saved": true
+    },
+    {
+      "id": 13,
+      "saved": true
+    },
+    {
+      "id": 14,
+      "saved": true
+    },
+    {
+      "id": 15,
+      "saved": true
+    }
+  ],
+  "tap_events": 54,
+  "status_lines": 211,
+  "history_rows": 960,
+  "final_heartbeat": {
+    "t_ms": 80010,
+    "records": 8,
+    "imu": 1,
+    "tap_miss": 430,
+    "cue_miss": 1985,
+    "adc_miss": 0,
+    "imu_miss": 420,
+    "busy_pm": 596,
+    "ore": 0,
+    "rx_drop": 638,
+    "out_drop": 85
+  },
+  "window_valid": true,
+  "valid": true
+}

@@ -1,0 +1,104 @@
+{
+  "adc_imu_trace": {
+    "adc": {
+      "width_us": {
+        "n": 5578,
+        "min": 58.55,
+        "avg": 61.5694827895303,
+        "p99": 73.45,
+        "max": 123.725
+      },
+      "jitter_us": {
+        "n": 5577,
+        "min": -2828.2999999999993,
+        "avg": -0.8110139860139889,
+        "p99": 1212.0,
+        "max": 2831.7750000000015
+      }
+    },
+    "imu": {
+      "width_us": {
+        "n": 10570,
+        "min": 4187.925,
+        "avg": 4853.177812204352,
+        "p99": 7048.625,
+        "max": 179982.25
+      },
+      "jitter_us": {
+        "n": 10569,
+        "min": -4892.6,
+        "avg": 551.3936204938967,
+        "p99": 2366.3250000000007,
+        "max": 174148.9
+      }
+    }
+  },
+  "tap_latency_us": {
+    "n": 112,
+    "min": 12261.1,
+    "avg": 13336.681026785713,
+    "p99": 14797.275,
+    "max": 14856.975
+  },
+  "tap_mcu_ms": {
+    "n": 112,
+    "min": 12,
+    "avg": 12.116071428571429,
+    "p99": 13,
+    "max": 13
+  },
+  "raw_taps": 112,
+  "pin_accepts": 112,
+  "cue_pulse_us": {
+    "n": 192,
+    "min": 43173.725,
+    "avg": 44871.00807291667,
+    "p99": 45246.675,
+    "max": 45917.175
+  },
+  "cue_error_ms": {
+    "n": 192,
+    "min": 0,
+    "avg": 0.08854166666666667,
+    "p99": 1,
+    "max": 1
+  },
+  "cue_missing_edge": 0,
+  "flash_pulse_us": {
+    "n": 16,
+    "min": 10022.8,
+    "avg": 10272.6734375,
+    "p99": 10875.275,
+    "max": 10875.275
+  },
+  "status_reply_us": {
+    "n": 0
+  },
+  "busy_permille": {
+    "n": 22,
+    "min": 497,
+    "avg": 598.2727272727273,
+    "p99": 652,
+    "max": 652
+  },
+  "history": {
+    "score_rows": 128,
+    "complete_exports": 32,
+    "complete_rows": 2048,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "overlap": {
+    "exports": 32,
+    "decoded_lines": 2642,
+    "framing_errors": 0,
+    "in_export_latency_us": {
+      "n": 32,
+      "min": 12261.1,
+      "avg": 13392.778125,
+      "p99": 14856.975,
+      "max": 14856.975
+    }
+  }
+}
