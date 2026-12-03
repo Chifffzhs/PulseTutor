@@ -52,3 +52,15 @@ sanitize-product:
 	"$(HOST_BUILD)/sanitize_round"
 	$(HOST_CC) $(HOST_FLAGS) -fsanitize=address,undefined tests/test_journal.c $(JOURNAL_SOURCES) -o "$(HOST_BUILD)/sanitize_journal"
 	"$(HOST_BUILD)/sanitize_journal"
+
+.PHONY: build-lab4
+build-lab4: image
+	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
+		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
+		make -C firmware BUILD_DIR=build/lab4 PT_RUNTIME=4 all
+
+.PHONY: build-lab5-port
+build-lab5-port: image
+	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
+		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
+		make -C firmware BUILD_DIR=build/lab5-port PT_RUNTIME=5 all

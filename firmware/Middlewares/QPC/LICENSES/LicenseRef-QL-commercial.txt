@@ -1,0 +1,60 @@
+Quantum Leaps Commercial License Notice
+========================================
+
+This software is licensed under the terms of the Quantum Leaps commercial
+license agreement. This notice is a summary of that license, not a
+substitute for it; the signed agreement governs in case of conflict.
+Contact Quantum Leaps for licensing options.
+
+For software that is also available under an open-source license (for
+example, SPDX-License-Identifier: GPL-3.0-or-later OR
+LicenseRef-QL-commercial), the Quantum Leaps commercial license is an
+alternative to the open-source license: a licensee who obtains the
+software under the commercial license uses it under the terms of the
+license agreement, not under the terms of the open-source license.
+
+Software licensed under this identifier is licensed to a specific, named
+licensee. Where the licensed source files carry a licensee attribution
+notice (licensee name, contact URL, and license number), that attribution
+is a material term of the license; removing, obscuring, or altering it is
+a material breach and may be treated as evidence of unauthorized use or
+distribution.
+
+RESTRICTIONS
+Unless otherwise agreed in writing with Quantum Leaps, the licensee may
+NOT:
+(a) redistribute, encumber, sell, rent, lease, sublicense, or otherwise
+    transfer rights in this software to any third party,
+(b) remove, obscure, or alter any trademark, copyright, licensee-
+    attribution, or other proprietary notice, legend, symbol, or label
+    present in this software,
+(c) create derivative works, or modify or repackage this software, for
+    the purpose of concealing its origin or evading the licensing
+    obligations that apply to it,
+(d) use this software, or any portion of it, as input to train,
+    fine-tune, evaluate, or otherwise develop any artificial
+    intelligence or machine learning model, or use such a model to
+    replicate, emulate, or compete with the functionality of this
+    software, whether for internal use or in any product or service
+    offered to a third party.
+
+AI / MACHINE LEARNING TRAINING: NO LICENSE GRANTED
+No license, right, or permission -- express, implied, or by estoppel --
+is granted under this or any other section to use this software, in
+whole or in part and in any form (source, object, comments, or
+documentation), for the uses described in restriction (d) above. Such
+use is outside the scope of this license: it constitutes copyright
+infringement as well as a material breach of this license, regardless
+of whether any resulting model or its output reproduces this software
+verbatim. To the fullest extent permitted by applicable law, Quantum
+Leaps expressly reserves all rights with respect to text and data
+mining of this software, including under Article 4(3) of Directive
+(EU) 2019/790; no text-and-data-mining exception or exemption under any
+law authorizes the uses this paragraph prohibits.
+
+This software is provided "AS IS," without warranty of any kind, express
+or implied, except as expressly stated in the governing license agreement.
+
+Quantum Leaps contact information:
+<www.state-machine.com/licensing>
+<info@state-machine.com>

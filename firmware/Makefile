@@ -14,6 +14,7 @@
 # target
 ######################################
 TARGET = firmware
+PT_RUNTIME ?= 3
 
 
 ######################################
@@ -67,6 +68,26 @@ Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.c \
 Core/Src/system_stm32c0xx.c  
+
+ifneq ($(filter 4 5,$(PT_RUNTIME)),)
+C_SOURCES += Platform/pt_freertos.c \
+Middlewares/FreeRTOS/tasks.c \
+Middlewares/FreeRTOS/queue.c \
+Middlewares/FreeRTOS/list.c \
+Middlewares/FreeRTOS/portable/GCC/ARM_CM0/port.c \
+Middlewares/FreeRTOS/portable/GCC/ARM_CM0/portasm.c
+ifneq ($(PT_DIAGNOSTIC_HEAP),)
+C_SOURCES += Middlewares/FreeRTOS/portable/MemMang/heap_4.c
+endif
+ifneq ($(PT_EXPERIMENT),)
+C_SOURCES += Platform/pt_rtos_experiment.c
+endif
+endif
+
+ifeq ($(PT_RUNTIME),5)
+C_SOURCES += Platform/pt_qp_smoke.c Middlewares/QPC/ports/freertos/qf_port.c
+C_SOURCES += $(filter-out %/qf_actq.c,$(wildcard Middlewares/QPC/src/qf/*.c))
+endif
 
 # ASM sources
 ASM_SOURCES =  \
@@ -132,6 +153,29 @@ C_INCLUDES =  \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
 -IDrivers/CMSIS/Include
 
+
+ifneq ($(filter 4 5,$(PT_RUNTIME)),)
+C_DEFS += -DPT_RUNTIME=$(PT_RUNTIME)
+C_INCLUDES += -IMiddlewares/FreeRTOS/include \
+               -IMiddlewares/FreeRTOS/portable/GCC/ARM_CM0
+OPT = -Os
+ifneq ($(PT_OS_HZ),)
+C_DEFS += -DPT_OS_HZ=$(PT_OS_HZ)
+endif
+ifneq ($(PT_DIAGNOSTIC_HEAP),)
+C_DEFS += -DPT_DIAGNOSTIC_HEAP=$(PT_DIAGNOSTIC_HEAP)
+endif
+ifneq ($(PT_EXPERIMENT),)
+C_DEFS += -DPT_EXPERIMENT=$(PT_EXPERIMENT)
+endif
+ifneq ($(PT_NO_STACK_GUARD),)
+C_DEFS += -DPT_NO_STACK_GUARD
+endif
+endif
+
+ifeq ($(PT_RUNTIME),5)
+C_INCLUDES += -IMiddlewares/QPC/include -IMiddlewares/QPC/ports/freertos
+endif
 
 # compile gcc flags
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
@@ -204,9 +248,13 @@ clean:
 
 # *** EOF ***
 
-$(addprefix $(BUILD_DIR)/,main.o pt_inputs.o pt_imu.o pt_lab3.o pt_board3.o pt_round.o pt_journal.o pt_i2c_gpio.o): CFLAGS += -Wextra
+$(addprefix $(BUILD_DIR)/,main.o pt_inputs.o pt_imu.o pt_lab3.o pt_board3.o pt_round.o pt_journal.o pt_i2c_gpio.o pt_freertos.o): CFLAGS += -Wextra
 
 $(BUILD_DIR)/pt_i2c_gpio.o: CFLAGS += -O2
 
 $(addprefix $(BUILD_DIR)/,pt_lab3.o pt_board3.o pt_round.o pt_journal.o): CFLAGS += -O2 -fstack-usage
 LDFLAGS += -Wl,--print-memory-usage
+
+ifeq ($(PT_RUNTIME),4)
+$(addprefix $(BUILD_DIR)/,pt_lab3.o pt_board3.o pt_round.o pt_journal.o pt_freertos.o): CFLAGS += -Os
+endif

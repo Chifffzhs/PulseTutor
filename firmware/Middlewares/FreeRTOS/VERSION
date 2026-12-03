@@ -1,0 +1,3 @@
+FreeRTOS-Kernel V11.1.0, dbf70559b27d39c1fdb68dfb9a32140b6a6777a0
+https://github.com/FreeRTOS/FreeRTOS-Kernel/tree/dbf70559b27d39c1fdb68dfb9a32140b6a6777a0
+MIT license. Selected source files for the GCC ARM_CM0 port; heap_4 is available for diagnostics.

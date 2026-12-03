@@ -24,8 +24,8 @@ static volatile uint8_t rx_write;
 static volatile uint32_t rx_overrun;
 static volatile uint32_t rx_dropped;
 static char tx[TX_CAPACITY];
-static uint16_t tx_read;
-static uint16_t tx_write;
+static volatile uint16_t tx_read;
+static volatile uint16_t tx_write;
 static PtFlashResult flash_result;
 
 void pt_stack_paint(void)
@@ -156,12 +156,18 @@ void USART2_IRQHandler(void)
         uint8_t next = (rx_write + 1U) & (RX_CAPACITY - 1U);
         if (next == rx_read) {
             ++rx_dropped;
-            return;
+        } else {
+            rx[rx_write] = (PtSerialByte){.arrival_us = pt_now_us(), .byte = byte};
+            __DMB();
+            rx_write = next;
         }
-        rx[rx_write] = (PtSerialByte){.arrival_us = pt_now_us(), .byte = byte};
-        __DMB();
-        rx_write = next;
     }
+#if PT_RUNTIME >= 4
+    if ((flags & USART_ISR_TXE_TXFNF) && (serial->CR1 & USART_CR1_TXEIE_TXFNFIE)
+        && !pt_serial_transmit_step()) {
+        serial->CR1 &= ~USART_CR1_TXEIE_TXFNFIE;
+    }
+#endif
 }
 
 bool pt_serial_receive(PtSerialByte *input)
@@ -182,10 +188,16 @@ bool pt_serial_submit(const char *line)
     if (free < length) {
         return false;
     }
+    uint16_t cursor = tx_write;
     for (size_t i = 0; i < length; ++i) {
-        tx[tx_write] = line[i];
-        tx_write = (tx_write + 1U) % TX_CAPACITY;
+        tx[cursor] = line[i];
+        cursor = (cursor + 1U) % TX_CAPACITY;
     }
+    __DMB();
+    tx_write = cursor;
+#if PT_RUNTIME >= 4
+    serial->CR1 |= USART_CR1_TXEIE_TXFNFIE;
+#endif
     return true;
 }
 

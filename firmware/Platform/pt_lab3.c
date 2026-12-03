@@ -6,6 +6,14 @@
 #include "pt_board3.h"
 #include "pt_i2c_gpio.h"
 
+#if PT_RUNTIME == 4
+#include "pt_freertos.h"
+#include "queue.h"
+#endif
+#if PT_RUNTIME == 5
+#include "pt_qp_smoke.h"
+#endif
+
 typedef enum { TAP_TASK, CUE_TASK, ADC_TASK, IMU_TASK, CMD_TASK, STORE_TASK, TX_TASK, LOOP_TASK, TASK_COUNT } Task;
 
 typedef struct {
@@ -57,7 +65,7 @@ typedef struct {
     uint32_t heartbeat;
     uint32_t load_window_us;
     uint32_t work_us;
-    uint8_t imu_period_ms;
+    volatile uint8_t imu_period_ms;
     uint8_t result_slot;
     uint8_t stat_index;
     uint8_t command_size;
@@ -69,6 +77,30 @@ typedef struct {
 } PulseTutor;
 
 static PulseTutor app;
+
+typedef struct {
+    PtAccel reading;
+    PtIo status;
+    uint32_t started_ms;
+    uint32_t duration_us;
+} ImuReading;
+
+#if PT_RUNTIME == 4
+enum { INPUT_STACK = 384, SENSOR_STACK = 144, STORE_STACK = 240, SENSOR_QUEUE_DEPTH = 4 };
+static StaticTask_t input_tcb, sensor_tcb, storage_tcb;
+static StackType_t input_stack[INPUT_STACK], sensor_stack[SENSOR_STACK], storage_stack[STORE_STACK];
+static StaticQueue_t sensor_queue_storage;
+static uint8_t sensor_queue_values[SENSOR_QUEUE_DEPTH * sizeof(ImuReading)];
+static QueueHandle_t sensor_queue;
+static TaskHandle_t storage_task;
+static struct {
+    PtJournal journal;
+    PtAttempt attempt;
+    uint32_t duration_us;
+    bool written;
+    volatile bool done;
+} storage;
+#endif
 
 static void record(TimeStats *stats, uint32_t duration)
 {
@@ -163,27 +195,41 @@ static void cue_step(uint32_t now)
     }
 }
 
-static void imu_step(uint32_t now)
+static ImuReading read_imu(uint32_t now)
 {
+    static uint8_t failed_reads;
+    uint32_t started = pt_now_us();
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_SET);
-    PtIo status = PT_IO_OK;
-    PtAccel reading;
+    ImuReading result = {.status = PT_IO_OK, .started_ms = now};
     if (!app.imu_bound) {
         uint8_t id = 0;
-        status = pt_imu_open(&app.imu, &id);
-        app.imu_bound = status == PT_IO_OK;
+        result.status = pt_imu_open(&app.imu, &id);
+        app.imu_bound = result.status == PT_IO_OK;
     }
     if (app.imu_bound) {
-        status = pt_imu_read(&app.imu, &reading);
+        result.status = pt_imu_read(&app.imu, &result.reading);
     }
-    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+    if (result.status == PT_IO_OK) {
+        failed_reads = 0;
+    } else if (++failed_reads >= 3U) {
+        app.imu_bound = false;
+        failed_reads = 0;
+    }
 
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_1, GPIO_PIN_RESET);
+    result.duration_us = pt_now_us() - started;
+    return result;
+}
+
+static void use_imu(const ImuReading *sample)
+{
+    PtIo status = sample->status;
     if (status == PT_IO_OK) {
         if (app.boot_imu_ms == 0) {
             app.boot_imu_ms = HAL_GetTick();
         }
         uint8_t motion_before = app.round.motion_mask;
-        pt_round_accel(&app.round, pt_accel_sample(&app.motion, reading), now);
+        pt_round_accel(&app.round, pt_accel_sample(&app.motion, sample->reading), sample->started_ms);
         if (app.round.motion_mask != motion_before) {
             char line[78];
             snprintf(line, sizeof line, "MOTION id=%lu mask=%u t_ms=%lu\r\n",
@@ -192,13 +238,12 @@ static void imu_step(uint32_t now)
             publish(line);
         }
     } else if (app.health.error_run >= 2U) {
-        app.imu_bound = false;
         app.motion = (PtAccelFilter){0};
     }
     if (pt_imu_health(&app.health, status)) {
         char line[88];
         snprintf(line, sizeof line, "IMU t_ms=%lu available=%u cause=%s\r\n",
-                 (unsigned long)now, (unsigned)app.health.available, pt_io_name(status));
+                 (unsigned long)sample->started_ms, (unsigned)app.health.available, pt_io_name(status));
         publish(line);
         if (!app.health.available && app.round.phase != PT_IDLE && app.round.phase != PT_SCORE) {
             pt_round_abort(&app.round);
@@ -253,24 +298,57 @@ static void finish_score(void)
     }
 }
 
+static bool write_score(PtJournal *journal, const PtAttempt *attempt)
+{
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_SET);
+    bool written = app.storage_ready && pt_journal_append(journal, &app.flash, attempt);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_RESET);
+    return written;
+}
+
+static void log_store(uint32_t duration)
+{
+    PtFlashResult flash = pt_flash_result();
+    char line[120];
+    snprintf(line, sizeof line, "STORE id=%lu ok=%u time_us=%lu offset=%lu op=%u status=%u flags=%lx\r\n",
+             (unsigned long)app.round.attempt.id, (unsigned)app.result_written,
+             (unsigned long)duration, (unsigned long)flash.offset,
+             (unsigned)flash.operation, (unsigned)flash.status, (unsigned long)flash.error_flags);
+    publish(line);
+    record(&app.time[STORE_TASK], duration);
+    app.work_us += duration;
+    app.result_slot = 1U;
+}
+
 static void score_step(void)
 {
+#if PT_RUNTIME == 4
+    static bool writing;
+    if (app.result_slot == 0U) {
+        if (!writing) {
+            storage.journal = app.journal;
+            storage.attempt = app.round.attempt;
+            storage.done = false;
+            writing = true;
+            xTaskNotifyGive(storage_task);
+            return;
+        }
+        if (!storage.done) {
+            return;
+        }
+        __DMB();
+        app.journal = storage.journal;
+        app.result_written = storage.written;
+        log_store(storage.duration_us);
+        writing = false;
+    }
+#else
     if (app.result_slot == 0U) {
         uint32_t started = pt_now_us();
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_SET);
-        app.result_written = app.storage_ready
-            && pt_journal_append(&app.journal, &app.flash, &app.round.attempt);
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_2, GPIO_PIN_RESET);
-        PtFlashResult flash = pt_flash_result();
-        char line[120];
-        snprintf(line, sizeof line, "STORE id=%lu ok=%u time_us=%lu offset=%lu op=%u status=%u flags=%lx\r\n",
-                 (unsigned long)app.round.attempt.id, (unsigned)app.result_written,
-                 (unsigned long)(pt_now_us() - started), (unsigned long)flash.offset,
-                 (unsigned)flash.operation, (unsigned)flash.status, (unsigned long)flash.error_flags);
-        publish(line);
-        app.result_slot = 1U;
-        end_task(STORE_TASK, started);
+        app.result_written = write_score(&app.journal, &app.round.attempt);
+        log_store(pt_now_us() - started);
     }
+#endif
     if (app.result_slot <= PT_SLOTS) {
         if (submit_attempt_row("", &app.round.attempt, app.result_slot - 1U)) {
             ++app.result_slot;
@@ -320,6 +398,10 @@ static void status_line(uint32_t arrival_us)
     publish(line);
 }
 
+#if PT_RUNTIME == 4
+static void kernel_status(bool memory);
+#endif
+
 static void dispatch(uint32_t arrival_us)
 {
     if (strcmp(app.command, "STATUS") == 0) {
@@ -354,16 +436,26 @@ static void dispatch(uint32_t arrival_us)
         }
     } else if (strcmp(app.command, "HELP") == 0) {
         publish("HELP STATUS START ABORT HISTORY STATS STRESS=2..10\r\n");
+#if PT_RUNTIME == 4
+    } else if (strcmp(app.command, "TASKS") == 0) {
+        kernel_status(false);
+    } else if (strcmp(app.command, "STACK") == 0) {
+        kernel_status(true);
+#endif
     } else if (strcmp(app.command, "STATS") == 0) {
         app.stat_index = 0;
     } else if (strncmp(app.command, "STRESS=", 7) == 0 && app.command[8] == '\0'
                && app.command[7] >= '2' && app.command[7] <= '9') {
         app.imu_period_ms = (uint8_t)(app.command[7] - '0');
+#if PT_RUNTIME != 4
         app.imu_release.next_ms = HAL_GetTick() + app.imu_period_ms;
+#endif
         publish("OK STRESS\r\n");
     } else if (strcmp(app.command, "STRESS=10") == 0) {
         app.imu_period_ms = PT_IMU_PERIOD_MS;
+#if PT_RUNTIME != 4
         app.imu_release.next_ms = HAL_GetTick() + app.imu_period_ms;
+#endif
         publish("OK STRESS\r\n");
     } else {
         publish("ERR command\r\n");
@@ -447,10 +539,147 @@ static void diagnostics(uint32_t now, uint32_t fine)
     }
 }
 
+
+#if PT_RUNTIME == 4
+static void kernel_status(bool memory)
+{
+    TaskStatus_t tasks[5];
+    uint32_t total = 0;
+    UBaseType_t count = uxTaskGetSystemState(tasks, 5, &total);
+    for (UBaseType_t i = 0; i < count; ++i) {
+        char line[105];
+        if (memory) {
+            snprintf(line, sizeof line, "STACK task=%s free_words=%u\r\n",
+                     tasks[i].pcTaskName, (unsigned)tasks[i].usStackHighWaterMark);
+        } else {
+            snprintf(line, sizeof line, "TASK name=%s prio=%u elapsed_us=%lu\r\n",
+                     tasks[i].pcTaskName, (unsigned)tasks[i].uxCurrentPriority,
+                     (unsigned long)tasks[i].ulRunTimeCounter);
+        }
+        publish(line);
+    }
+    char line[120];
+    snprintf(line, sizeof line, "KERNEL t_us=%lu switches=%lu tick_hz=%u tick_max_us=%lu msp_peak=%lu\r\n",
+             (unsigned long)total, (unsigned long)pt_rtos_switches(), (unsigned)PT_OS_HZ,
+             (unsigned long)pt_rtos_hook_max_us(), (unsigned long)pt_stack_used());
+    publish(line);
+}
+#endif
+
+static void poll_inputs(void)
+{
+    uint32_t loop_start = pt_now_us();
+    uint32_t now = HAL_GetTick();
+    if (take_release(&app.press_release, now, loop_start, PT_TAP_PERIOD_MS)) {
+        tap_step(now);
+        end_task(TAP_TASK, loop_start);
+    }
+    uint32_t start = pt_now_us();
+    now = HAL_GetTick();
+    if (take_release(&app.cue_release, now, start, 1U)) {
+        cue_step(now);
+        end_task(CUE_TASK, start);
+    }
+    start = pt_now_us();
+    now = HAL_GetTick();
+    if (take_release(&app.adc_release, now, start, PT_ADC_PERIOD_MS)) {
+        uint16_t code;
+        if (read_adc(&code)) {
+            pt_tempo_sample(&app.tempo, code);
+            if (app.boot_adc_ms == 0) {
+                app.boot_adc_ms = HAL_GetTick();
+            }
+        }
+        end_task(ADC_TASK, start);
+    }
+#if PT_RUNTIME == 4
+    ImuReading sample;
+    if (xQueueReceive(sensor_queue, &sample, 0) == pdPASS) {
+        use_imu(&sample);
+        record(&app.time[IMU_TASK], sample.duration_us);
+        app.work_us += sample.duration_us;
+    }
+    for (unsigned i = 0; i < 12; ++i) {
+        command_step();
+    }
+#else
+    start = pt_now_us();
+    now = HAL_GetTick();
+    if (take_release(&app.imu_release, now, start, app.imu_period_ms)) {
+        ImuReading sample = read_imu(now);
+        use_imu(&sample);
+        end_task(IMU_TASK, start);
+    }
+    command_step();
+#endif
+    if (app.round.phase == PT_SCORE) {
+        score_step();
+    }
+    history_step();
+#if PT_RUNTIME != 4
+    start = pt_now_us();
+    if (pt_serial_transmit_step()) {
+        end_task(TX_TASK, start);
+    }
+#endif
+    diagnostics(HAL_GetTick(), pt_now_us());
+    record(&app.time[LOOP_TASK], pt_now_us() - loop_start);
+}
+
+#if PT_RUNTIME == 4
+static void controller_loop(void *context)
+{
+    (void)context;
+    TickType_t phase = xTaskGetTickCount();
+    for (;;) {
+        poll_inputs();
+        (void)xTaskDelayUntil(&phase, 1U);
+    }
+}
+
+static void sensor_loop(void *context)
+{
+    (void)context;
+    TickType_t phase = xTaskGetTickCount();
+    for (;;) {
+        uint32_t fine = pt_now_us();
+        uint32_t now = HAL_GetTick();
+        uint8_t period = app.imu_period_ms;
+        if (take_release(&app.imu_release, now, fine, period)) {
+            ImuReading sample = read_imu(now);
+            if (xQueueSend(sensor_queue, &sample, 0) != pdPASS) {
+                ++app.imu_release.misses;
+            }
+        }
+        TickType_t ticks = pdMS_TO_TICKS(period);
+        (void)xTaskDelayUntil(&phase, ticks ? ticks : 1U);
+    }
+}
+
+static void storage_loop(void *context)
+{
+    (void)context;
+    for (;;) {
+        (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        uint32_t start = pt_now_us();
+        storage.written = write_score(&storage.journal, &storage.attempt);
+        storage.duration_us = pt_now_us() - start;
+        __DMB();
+        storage.done = true;
+    }
+}
+#endif
+
 void pt_lab3_run(ADC_HandleTypeDef *adc, I2C_HandleTypeDef *i2c, UART_HandleTypeDef *uart)
 {
     pt_clock_start();
     pt_serial_start(uart);
+#ifdef PT_EXPERIMENT
+    pt_rtos_experiment();
+#endif
+#if PT_RUNTIME == 5
+    pt_qp_smoke();
+#endif
     app.adc = adc;
     app.imu = pt_i2c_gpio_bind(i2c);
     app.flash = pt_flash_bind();
@@ -467,51 +696,31 @@ void pt_lab3_run(ADC_HandleTypeDef *adc, I2C_HandleTypeDef *i2c, UART_HandleType
     app.load_window_us = pt_now_us();
 
     char boot[104];
-    snprintf(boot, sizeof boot, "BOOT fw=pt-lab3-r2 board=C031C6 storage=%u records=%u t_ms=%lu\r\n",
-             (unsigned)app.storage_ready, (unsigned)app.journal.count, (unsigned long)start_ms);
+#if PT_RUNTIME == 4
+    const char *version = "pt-lab4";
+#else
+    const char *version = "pt-lab3-r2";
+#endif
+    snprintf(boot, sizeof boot, "BOOT fw=%s board=C031C6 storage=%u records=%u t_ms=%lu\r\n",
+             version, (unsigned)app.storage_ready, (unsigned)app.journal.count, (unsigned long)start_ms);
     publish(boot);
 
+#if PT_RUNTIME == 4
+    sensor_queue = xQueueCreateStatic(SENSOR_QUEUE_DEPTH, sizeof(ImuReading),
+                                      sensor_queue_values, &sensor_queue_storage);
+    configASSERT(sensor_queue);
+    configASSERT(xTaskCreateStatic(controller_loop, "Input", INPUT_STACK, NULL, 5,
+                                   input_stack, &input_tcb));
+    configASSERT(xTaskCreateStatic(sensor_loop, "Sensor", SENSOR_STACK, NULL, 4,
+                                   sensor_stack, &sensor_tcb));
+    storage_task = xTaskCreateStatic(storage_loop, "Storage", STORE_STACK, NULL, 2,
+                                     storage_stack, &storage_tcb);
+    configASSERT(storage_task);
+    vTaskStartScheduler();
+    pt_kernel_assert();
+#else
     for (;;) {
-        uint32_t loop_start = pt_now_us();
-        uint32_t now = HAL_GetTick();
-        if (take_release(&app.press_release, now, loop_start, PT_TAP_PERIOD_MS)) {
-            tap_step(now);
-            end_task(TAP_TASK, loop_start);
-        }
-        uint32_t start = pt_now_us();
-        now = HAL_GetTick();
-        if (take_release(&app.cue_release, now, start, 1U)) {
-            cue_step(now);
-            end_task(CUE_TASK, start);
-        }
-        start = pt_now_us();
-        now = HAL_GetTick();
-        if (take_release(&app.adc_release, now, start, PT_ADC_PERIOD_MS)) {
-            uint16_t code;
-            if (read_adc(&code)) {
-                pt_tempo_sample(&app.tempo, code);
-                if (app.boot_adc_ms == 0) {
-                    app.boot_adc_ms = HAL_GetTick();
-                }
-            }
-            end_task(ADC_TASK, start);
-        }
-        start = pt_now_us();
-        now = HAL_GetTick();
-        if (take_release(&app.imu_release, now, start, app.imu_period_ms)) {
-            imu_step(now);
-            end_task(IMU_TASK, start);
-        }
-        command_step();
-        if (app.round.phase == PT_SCORE) {
-            score_step();
-        }
-        history_step();
-        start = pt_now_us();
-        if (pt_serial_transmit_step()) {
-            end_task(TX_TASK, start);
-        }
-        diagnostics(HAL_GetTick(), pt_now_us());
-        record(&app.time[LOOP_TASK], pt_now_us() - loop_start);
+        poll_inputs();
     }
+#endif
 }
