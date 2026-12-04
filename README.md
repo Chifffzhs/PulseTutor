@@ -16,3 +16,4 @@
 - `python3 tests/stimulus/prepare.py --clang /шлях/до/wasi-sdk/bin/clang` — зібрати стенд із відтворюваними сигналами. Для запуску вибрати `firmware/build/sensor-stimulus/wokwi.toml` через **Wokwi: Select Config File**.
 - [Лабораторна робота 3](docs/lab3/report.pdf) · [результати](docs/lab3-report.md) · [прошивка](docs/lab3/measured/firmware.elf)
 - [Лабораторна робота 4](docs/lab4/report.pdf) · [результати](docs/lab4-report.md) · [прошивка](docs/lab4/measured/firmware.elf)
+- [Лабораторна робота 5](docs/lab5/report.pdf) · [результати](docs/lab5-report.md) · [прошивка](docs/lab5/measured/firmware.elf)
