@@ -1,0 +1,17 @@
+digraph flow {
+  graph [rankdir=LR, bgcolor=white, pad=0.15, nodesep=0.32, ranksep=0.52];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#526773", fillcolor="#edf4f6"];
+  edge [fontname="Arial", fontsize=9, color="#385362"];
+  sensor [label="Sensor p3\nвласник I²C"];
+  control [label="Control p5\nкнопка, CUE, ADC і раунд"];
+  storage [label="Storage p2\nвласник Flash"];
+  console [label="Console p4\nвласник UART"];
+  isr [label="USART2 ISR\nRX і TX", fillcolor="#f9f0de"];
+  sensor -> control [label="SAMPLE"];
+  control -> sensor [label="SENSOR_PERIOD", constraint=false];
+  control -> storage [label="SAVE"];
+  storage -> control [label="SAVED", constraint=false];
+  console -> control [label="COMMAND"];
+  control -> console [label="PRINT", constraint=false];
+  isr -> console [label="RX_READY"];
+}

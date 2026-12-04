@@ -1,0 +1,39 @@
+digraph states {
+  graph [rankdir=LR, bgcolor=white, pad=.14, ranksep=.65, nodesep=.42,
+         fontname="Arial", fontsize=13, compound=true];
+  node [shape=box, style="rounded,filled", color="#4c6272", fillcolor="#eef4f7",
+        fontname="Arial", fontsize=11];
+  edge [color="#36556e", fontname="Arial", fontsize=10];
+
+  subgraph cluster_control {
+    label="Controller · спільний обробник CONTROL_TICK, SAMPLE, COMMAND, SAVED";
+    color="#99aab3"; style="rounded";
+    i0 [shape=point, label="", fillcolor="#36556e"];
+    idle [label="Idle"];
+    subgraph cluster_active {
+      label="Active"; color="#99aab3"; style="rounded,dashed";
+      count [label="CountIn"];
+      play [label="Play"];
+      score [label="Score"];
+      count -> play [label="кінець відліку"];
+      play -> score [label="закриття останнього слота"];
+    }
+    i0 -> idle;
+    idle -> count [label="START, входи готові"];
+    count -> idle [label="ABORT / сенсор втрачено", constraint=false];
+    play -> idle [label="ABORT / сенсор втрачено", constraint=false];
+    score -> idle [label="підсумок прийнято UART", constraint=false];
+  }
+
+  subgraph cluster_sensor {
+    label="Sensor · обидва стани наслідують SENSOR_PERIOD";
+    color="#99aab3"; style="rounded";
+    s0 [shape=point, label="", fillcolor="#36556e"];
+    ready [label="Ready"];
+    busy [label="Busy"];
+    s0 -> ready [label="періодичний таймер"];
+    ready -> busy [label="SENSOR_TICK / почати I²C"];
+    busy -> ready [label="STOP / SAMPLE"];
+    busy -> busy [label="I2C_STEP / наступна операція"];
+  }
+}

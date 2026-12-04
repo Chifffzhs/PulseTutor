@@ -1,0 +1,32 @@
+digraph states {
+  graph [rankdir=LR, bgcolor=white, pad=.14, ranksep=.65, nodesep=.46,
+         fontname="Arial", fontsize=13];
+  node [shape=box, style="rounded,filled", color="#4c6272", fillcolor="#eef4f7",
+        fontname="Arial", fontsize=11];
+  edge [color="#36556e", fontname="Arial", fontsize=10];
+
+  subgraph cluster_store {
+    label="Storage · журнал CRC";
+    color="#99aab3"; style="rounded";
+    j0 [shape=point, label="", fillcolor="#36556e"];
+    ready [label="Ready"];
+    writing [label="Writing"];
+    j0 -> ready;
+    ready -> writing [label="SAVE / підготувати запит"];
+    writing -> writing [label="FLASH_STEP, FLASH_POLL\nscan → erase → program → verify"];
+    writing -> ready [label="CRC, таймаут або помилка / SAVED"];
+  }
+
+  subgraph cluster_console {
+    label="Console · приймання RX_READY в обох станах";
+    color="#99aab3"; style="rounded";
+    c0 [shape=point, label="", fillcolor="#36556e"];
+    receive [label="Ready"];
+    pending [label="Writing"];
+    c0 -> receive [label="створити чергу відкладення"];
+    receive -> receive [label="PRINT / рядок прийнято TX"];
+    receive -> pending [label="PRINT / у TX бракує місця"];
+    pending -> pending [label="PRINT / відкласти наступний рядок"];
+    pending -> receive [label="CONSOLE_TICK / TX прийняв рядок"];
+  }
+}
