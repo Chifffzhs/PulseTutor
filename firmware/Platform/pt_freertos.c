@@ -4,6 +4,9 @@
 
 #if PT_RUNTIME == 5
 #include "qpc.h"
+#ifdef PT_QP_DIAGNOSTIC
+void pt_qp_diagnostic_tick(BaseType_t *woken);
+#endif
 #endif
 
 _Static_assert(1000U % PT_OS_HZ == 0, "OS tick must divide the 1 kHz HAL clock");
@@ -12,6 +15,35 @@ static bool scheduler_setup;
 static unsigned os_ticks;
 static uint32_t switches;
 static uint32_t hook_max_us;
+
+#if PT_RUNTIME == 5 && !PT_PORT_PROBE
+static struct {
+    const void *queue;
+    volatile unsigned peak;
+} monitored_queues[4];
+
+void pt_rtos_queue_monitor(unsigned slot, const void *queue)
+{
+    monitored_queues[slot].queue = queue;
+}
+
+unsigned pt_rtos_queue_peak(unsigned slot)
+{
+    return monitored_queues[slot].peak;
+}
+
+void pt_rtos_queue_push(const void *queue, unsigned used)
+{
+    for (unsigned slot = 0; slot < sizeof monitored_queues / sizeof monitored_queues[0]; ++slot) {
+        if (monitored_queues[slot].queue == queue) {
+            if (used > monitored_queues[slot].peak) {
+                monitored_queues[slot].peak = used;
+            }
+            return;
+        }
+    }
+}
+#endif
 
 extern void xPortSysTickHandler(void);
 
@@ -22,9 +54,13 @@ uint32_t pt_rtos_clock(void)
 
 void pt_rtos_trace(unsigned priority)
 {
+#ifdef PT_PENDSV_TIMING
+    (void)priority;
+#else
     const uint32_t task_pins = GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_8;
     uint32_t active_pins = (priority & 7U) << 6;
     GPIOA->BSRR = active_pins | ((task_pins & ~active_pins) << 16);
+#endif
     ++switches;
 }
 
@@ -71,6 +107,9 @@ void vApplicationTickHook(void)
 #if PT_RUNTIME == 5
     BaseType_t woken = pdFALSE;
     QF_TICK_FROM_ISR(&woken, NULL);
+#ifdef PT_QP_DIAGNOSTIC
+    pt_qp_diagnostic_tick(&woken);
+#endif
     portYIELD_FROM_ISR(woken);
 #endif
 }

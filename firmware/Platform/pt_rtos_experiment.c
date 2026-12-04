@@ -92,12 +92,14 @@ static void blocked_by_priority(void *context)
     vTaskSuspend(NULL);
 }
 
-static void starve(void *context)
+static TaskHandle_t observer_task;
+
+static void observe_starvation(void *context)
 {
     (void)context;
+    (void)ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
     TaskStatus_t tasks[4];
     uint32_t total;
-    wait_for_us(45000U);
     UBaseType_t count = uxTaskGetSystemState(tasks, 4, &total);
     for (UBaseType_t i = 0; i < count; ++i) {
         char line[92];
@@ -107,6 +109,14 @@ static void starve(void *context)
         pt_serial_submit(line);
     }
     done();
+}
+
+static void starve(void *context)
+{
+    (void)context;
+    wait_for_us(45000U);
+    xTaskNotifyGive(observer_task);
+    vTaskSuspend(NULL);
 }
 
 static uint8_t q_slots[4];
@@ -145,6 +155,9 @@ static void flood(void *context)
 static void heap(void *context)
 {
     (void)context;
+    void *warmup = pvPortMalloc(8);
+    configASSERT(warmup);
+    vPortFree(warmup);
     char line[60];
     snprintf(line, sizeof line, "EXP heap initial_bytes=%u\r\n", (unsigned)xPortGetFreeHeapSize());
     pt_serial_submit(line);
@@ -176,6 +189,9 @@ _Noreturn void pt_rtos_experiment(void)
                                        &task_stacks[0][160], &task_memory[0]));
         break;
     case STARVATION:
+        observer_task = xTaskCreateStatic(observe_starvation, "Observe", 256, NULL, 6,
+                                          task_stacks[2], &task_memory[2]);
+        configASSERT(observer_task);
         start_task(starve, "Spin", 5, 256, 0, NULL);
         start_task(blocked_by_priority, "Low", 2, 128, 1, NULL);
         break;

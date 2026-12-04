@@ -47,6 +47,10 @@ static bool line_high(unsigned pin)
 static PtIo clock_high(void)
 {
     release_line(SCL);
+#if PT_RUNTIME == 5
+    delay_us(HALF_PERIOD_US);
+    return line_high(SCL) ? PT_IO_OK : PT_IO_TIMEOUT;
+#else
     uint32_t start = SysTick->VAL;
     uint32_t limit = STRETCH_LIMIT_US * cycles_per_us;
     while (!line_high(SCL)) {
@@ -56,6 +60,7 @@ static PtIo clock_high(void)
     }
     delay_us(HALF_PERIOD_US);
     return PT_IO_OK;
+#endif
 }
 
 static PtIo start_condition(bool restart)
@@ -142,6 +147,60 @@ static PtIo read_byte(uint8_t *result, bool last)
     *result = byte;
     return write_bit(last);
 }
+
+#if PT_RUNTIME == 5
+enum TransferStage { START, ADDRESS_WRITE, REGISTER, DATA_WRITE, RESTART, ADDRESS_READ, DATA_READ, STOP };
+
+void pt_i2c_transfer_start(PtI2cTransfer *transfer, uint8_t reg, uint8_t length, uint8_t value)
+{
+    *transfer = (PtI2cTransfer){.stage = START, .reg = reg, .length = length, .data = {value}};
+}
+
+bool pt_i2c_transfer_step(PtI2cTransfer *transfer)
+{
+    PtIo status = PT_IO_OK;
+    switch (transfer->stage) {
+    case START:
+        status = start_condition(false);
+        transfer->stage = ADDRESS_WRITE;
+        break;
+    case ADDRESS_WRITE:
+        status = write_byte(IMU_ADDRESS << 1);
+        transfer->stage = REGISTER;
+        break;
+    case REGISTER:
+        status = write_byte(transfer->reg);
+        transfer->stage = transfer->length ? RESTART : DATA_WRITE;
+        break;
+    case DATA_WRITE:
+        status = write_byte(transfer->data[0]);
+        transfer->stage = STOP;
+        break;
+    case RESTART:
+        status = start_condition(true);
+        transfer->stage = ADDRESS_READ;
+        break;
+    case ADDRESS_READ:
+        status = write_byte((IMU_ADDRESS << 1) | 1U);
+        transfer->stage = DATA_READ;
+        break;
+    case DATA_READ:
+        status = read_byte(&transfer->data[transfer->offset], transfer->offset + 1U == transfer->length);
+        if (++transfer->offset == transfer->length) {
+            transfer->stage = STOP;
+        }
+        break;
+    case STOP:
+        transfer->status = stop_condition(transfer->status);
+        return true;
+    }
+    if (status != PT_IO_OK) {
+        transfer->status = status;
+        transfer->stage = STOP;
+    }
+    return false;
+}
+#endif
 
 static PtIo address_register(uint8_t reg)
 {

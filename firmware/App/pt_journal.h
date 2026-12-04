@@ -27,4 +27,20 @@ typedef struct {
 bool pt_journal_load(PtJournal *journal, const PtFlash *flash);
 bool pt_journal_append(PtJournal *journal, const PtFlash *flash, const PtAttempt *attempt);
 
+#if PT_RUNTIME == 5
+typedef enum { PT_JOURNAL_SCAN, PT_JOURNAL_ERASE, PT_JOURNAL_PROGRAM, PT_JOURNAL_VERIFY } PtJournalStage;
+typedef struct {
+    uint64_t words[PT_RECORD_BYTES / sizeof(uint64_t)];
+    uint32_t id;
+    uint16_t offset;
+    uint8_t page;
+    uint8_t index;
+    PtJournalStage stage;
+} PtJournalWrite;
+
+bool pt_journal_prepare(const PtJournal *journal, const PtAttempt *attempt, PtJournalWrite *write);
+bool pt_journal_find_slot(const PtJournal *journal, const PtFlash *flash, PtJournalWrite *write);
+bool pt_journal_commit(PtJournal *journal, const PtFlash *flash, const PtJournalWrite *write);
+#endif
+
 #endif

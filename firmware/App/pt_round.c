@@ -16,6 +16,21 @@ bool pt_round_start(PtRound *round, uint32_t id, uint16_t bpm, uint32_t now)
         .first_cue_ms = now + 150U,
         .prior_motion_slot = -1,
     };
+#if PT_RUNTIME == 5
+    const uint32_t step = 60000U / bpm;
+    const uint32_t remainder = 60000U % bpm;
+    uint32_t time = round->first_cue_ms;
+    uint32_t fraction = bpm / 2U;
+    for (unsigned cue = 0; cue < PT_COUNT_IN_BEATS + PT_SLOTS; ++cue) {
+        round->cue_ms[cue] = time;
+        time += step;
+        fraction += remainder;
+        if (fraction >= bpm) {
+            fraction -= bpm;
+            ++time;
+        }
+    }
+#endif
     return true;
 }
 
@@ -27,6 +42,11 @@ void pt_round_abort(PtRound *round)
 
 uint32_t pt_cue_time(const PtRound *round, unsigned cue)
 {
+#if PT_RUNTIME == 5
+    if (cue < PT_COUNT_IN_BEATS + PT_SLOTS) {
+        return round->cue_ms[cue];
+    }
+#endif
     return round->first_cue_ms + (60000U * cue + round->attempt.bpm / 2U) / round->attempt.bpm;
 }
 

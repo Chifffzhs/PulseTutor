@@ -42,6 +42,9 @@ typedef struct {
     PtAttempt attempt;
     uint32_t first_cue_ms;
     uint32_t led_deadline_ms;
+#if PT_RUNTIME == 5
+    uint32_t cue_ms[PT_COUNT_IN_BEATS + PT_SLOTS];
+#endif
     uint8_t next_cue;
     bool led;
     PtAccel history[PT_BASELINE_SAMPLES];

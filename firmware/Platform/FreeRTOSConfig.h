@@ -50,6 +50,9 @@
 #define INCLUDE_xTaskDelayUntil               1
 #define INCLUDE_uxTaskGetStackHighWaterMark   1
 #define INCLUDE_xTaskGetCurrentTaskHandle     1
+#if PT_RUNTIME == 5 && !PT_PORT_PROBE
+#define INCLUDE_xTaskGetIdleTaskHandle        1
+#endif
 #define INCLUDE_vTaskSuspend                  1
 #define INCLUDE_vTaskDelete                   1
 
@@ -61,6 +64,11 @@ void pt_rtos_trace(unsigned priority);
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() ((void)0)
 #define portGET_RUN_TIME_COUNTER_VALUE() pt_rtos_clock()
 #define traceTASK_SWITCHED_IN() pt_rtos_trace((unsigned)pxCurrentTCB->uxPriority)
+#if PT_RUNTIME == 5 && !PT_PORT_PROBE
+void pt_rtos_queue_push(const void *queue, unsigned used);
+#define traceQUEUE_SEND(queue) pt_rtos_queue_push((queue), (unsigned)((queue)->uxMessagesWaiting + 1U))
+#define traceQUEUE_SEND_FROM_ISR(queue) traceQUEUE_SEND(queue)
+#endif
 
 #define vPortSVCHandler SVC_Handler
 #define xPortPendSVHandler PendSV_Handler

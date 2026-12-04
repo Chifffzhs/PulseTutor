@@ -2,6 +2,13 @@
 
 #include <stddef.h>
 #include <string.h>
+#ifdef PT_FLASH_ERASE_PROBE
+#include <stdio.h>
+#endif
+
+#if PT_RUNTIME == 5 && !PT_PORT_PROBE
+void pt_qp_uart_rx(void);
+#endif
 
 enum {
     RX_CAPACITY = 128,
@@ -9,7 +16,7 @@ enum {
     SERIAL_RX_INTERRUPTS = USART_CR1_RXNEIE_RXFNEIE,
 };
 
-extern uint32_t _estack;
+extern uint8_t _estack;
 extern uint32_t _Min_Stack_Size;
 extern uint32_t _pt_journal_start;
 
@@ -106,6 +113,10 @@ static bool flash_program(void *context, uint32_t offset, uint64_t value)
 static bool flash_erase(void *context, uint8_t page)
 {
     uintptr_t base = (uintptr_t)context;
+#ifdef PT_FLASH_ERASE_PROBE
+    const volatile uint32_t *slot1 = (const volatile uint32_t *)(base + page * FLASH_PAGE_SIZE + PT_RECORD_BYTES);
+    uint32_t before = *slot1;
+#endif
     flash_result = (PtFlashResult){.offset = page * FLASH_PAGE_SIZE, .operation = 2};
     if (HAL_FLASH_Unlock() != HAL_OK) {
         flash_result.status = HAL_ERROR;
@@ -122,6 +133,13 @@ static bool flash_erase(void *context, uint8_t page)
     flash_result.status = (uint8_t)status;
     flash_result.error_flags = HAL_FLASH_GetError();
     (void)HAL_FLASH_Lock();
+#ifdef PT_FLASH_ERASE_PROBE
+    char line[128];
+    snprintf(line, sizeof line, "ERASE page=%lu status=%u first_word_slot1_before=%08lx after=%08lx fault=%08lx\r\n",
+             (unsigned long)erase.Page, (unsigned)status, (unsigned long)before, (unsigned long)*slot1,
+             (unsigned long)page_error);
+    pt_serial_submit(line);
+#endif
     return status == HAL_OK && page_error == UINT32_MAX;
 }
 
@@ -129,6 +147,44 @@ PtFlashResult pt_flash_result(void)
 {
     return flash_result;
 }
+
+#if PT_RUNTIME == 5
+bool pt_flash_begin(uint32_t offset, bool erase, uint64_t value)
+{
+    flash_result = (PtFlashResult){.offset = offset, .operation = erase ? 2 : 1, .status = HAL_BUSY};
+    if ((FLASH->SR & (FLASH_FLAG_BSY | FLASH_FLAG_CFGBSY)) != 0U || HAL_FLASH_Unlock() != HAL_OK) {
+        flash_result.status = HAL_ERROR;
+        flash_result.error_flags = FLASH->SR;
+        return false;
+    }
+    FLASH->SR = FLASH_FLAG_SR_ERROR | FLASH_FLAG_EOP;
+    if (erase) {
+        const uint32_t page = ((uintptr_t)&_pt_journal_start - FLASH_BASE + offset) / FLASH_PAGE_SIZE;
+        FLASH->CR = (FLASH->CR & ~FLASH_CR_PNB) | FLASH_CR_PER | FLASH_CR_STRT | (page << FLASH_CR_PNB_Pos);
+    } else {
+        volatile uint32_t *destination = (volatile uint32_t *)((uintptr_t)&_pt_journal_start + offset);
+        FLASH->CR |= FLASH_CR_PG;
+        destination[0] = (uint32_t)value;
+        __ISB();
+        destination[1] = (uint32_t)(value >> 32U);
+    }
+    return true;
+}
+
+bool pt_flash_poll(void)
+{
+    uint32_t status = FLASH->SR;
+    if ((status & (FLASH_FLAG_BSY | FLASH_FLAG_CFGBSY)) != 0U) {
+        return false;
+    }
+    flash_result.error_flags = status & FLASH_FLAG_SR_ERROR;
+    flash_result.status = flash_result.error_flags ? HAL_ERROR : HAL_OK;
+    FLASH->SR = flash_result.error_flags | FLASH_FLAG_EOP;
+    FLASH->CR &= ~(FLASH_CR_PER | FLASH_CR_PG);
+    (void)HAL_FLASH_Lock();
+    return true;
+}
+#endif
 
 PtFlash pt_flash_bind(void)
 {
@@ -160,6 +216,11 @@ void USART2_IRQHandler(void)
             rx[rx_write] = (PtSerialByte){.arrival_us = pt_now_us(), .byte = byte};
             __DMB();
             rx_write = next;
+#if PT_RUNTIME == 5 && !PT_PORT_PROBE
+            if (byte == '\n' || byte == '\r') {
+                pt_qp_uart_rx();
+            }
+#endif
         }
     }
 #if PT_RUNTIME >= 4

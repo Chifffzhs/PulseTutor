@@ -396,6 +396,12 @@ void vClearInterruptMask( __attribute__( ( unused ) ) uint32_t ulMask ) /* __att
             " .extern pxCurrentTCB                            \n"
             " .syntax unified                                 \n"
             "                                                 \n"
+#ifdef PT_PENDSV_TIMING
+            /* PulseTutor diagnostic: mark the software part of PendSV on PA7. */
+            " ldr r0, =0x50000018                             \n"
+            " movs r1, #128                                   \n"
+            " str r1, [r0]                                    \n"
+#endif
             " mrs r0, psp                                     \n" /* Read PSP in r0. */
             " ldr r2, =pxCurrentTCB                           \n" /* r2 = &( pxCurrentTCB ). */
             " ldr r1, [r2]                                    \n" /* r1 = pxCurrentTCB. */
@@ -427,6 +433,11 @@ void vClearInterruptMask( __attribute__( ( unused ) ) uint32_t ulMask ) /* __att
             " msr psp, r0                                     \n" /* Remember the new top of stack for the task. */
             " subs r0, r0, #36                                \n" /* Move to the starting of the saved context. */
             " ldmia r0!, {r3-r7}                              \n" /* Read from stack - r3 = LR and r4-r7 restored. */
+#ifdef PT_PENDSV_TIMING
+            " ldr r0, =0x50000018                             \n"
+            " ldr r1, =0x00800000                             \n"
+            " str r1, [r0]                                    \n"
+#endif
             " bx r3                                           \n"
             "                                                 \n"
             " .align 4                                        \n"

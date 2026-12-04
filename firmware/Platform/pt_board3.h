@@ -21,6 +21,10 @@ typedef struct {
 
 PtFlash pt_flash_bind(void);
 PtFlashResult pt_flash_result(void);
+#if PT_RUNTIME == 5
+bool pt_flash_begin(uint32_t offset, bool erase, uint64_t value);
+bool pt_flash_poll(void);
+#endif
 void pt_serial_start(UART_HandleTypeDef *uart);
 bool pt_serial_receive(PtSerialByte *input);
 bool pt_serial_submit(const char *line);

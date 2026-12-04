@@ -150,3 +150,55 @@ bool pt_journal_append(PtJournal *journal, const PtFlash *flash, const PtAttempt
     remember(journal, attempt, page);
     return true;
 }
+
+#if PT_RUNTIME == 5
+bool pt_journal_prepare(const PtJournal *journal, const PtAttempt *attempt, PtJournalWrite *write)
+{
+    if (attempt->id == 0U || attempt->id <= journal->newest) {
+        return false;
+    }
+    FlashRecord record = {.magic = PT_RECORD_MAGIC, .attempt = *attempt, .complete = PT_RECORD_COMPLETE};
+    record.crc = crc32(&record, offsetof(FlashRecord, crc));
+    write->stage = PT_JOURNAL_SCAN;
+    write->page = journal->count ? journal->page[0] : 0;
+    write->id = attempt->id;
+    write->index = 0U;
+    memcpy(write->words, &record, sizeof record);
+    return true;
+}
+
+bool pt_journal_find_slot(const PtJournal *journal, const PtFlash *flash, PtJournalWrite *write)
+{
+    FlashRecord record;
+    write->offset = offset_at(write->page, write->index);
+    if (!flash->read(flash->context, write->offset, &record, sizeof record)) {
+        return false;
+    }
+    if (erased(&record)) {
+        write->index = 0U;
+        write->stage = PT_JOURNAL_PROGRAM;
+    } else if (++write->index == RECORDS_PER_PAGE) {
+        write->page ^= 1U;
+        for (uint8_t recent = 0; recent < journal->count; ++recent) {
+            if (journal->page[recent] == write->page) {
+                return false;
+            }
+        }
+        write->offset = offset_at(write->page, 0U);
+        write->index = 0U;
+        write->stage = PT_JOURNAL_ERASE;
+    }
+    return true;
+}
+
+bool pt_journal_commit(PtJournal *journal, const PtFlash *flash, const PtJournalWrite *write)
+{
+    FlashRecord record;
+    if (!flash->read(flash->context, write->offset, &record, sizeof record) || !valid(&record)
+        || record.attempt.id != write->id) {
+        return false;
+    }
+    remember(journal, &record.attempt, write->page);
+    return true;
+}
+#endif

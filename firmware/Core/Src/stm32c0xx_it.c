@@ -86,6 +86,24 @@ void NMI_Handler(void)
 /**
   * @brief This function handles Hard fault interrupt.
   */
+#ifdef PT_QP_FAULT_TRACE
+__attribute__((naked)) void HardFault_Handler(void)
+{
+  __asm volatile (
+    "mov r0, lr\n"
+    "movs r1, #4\n"
+    "tst r0, r1\n"
+    "beq 1f\n"
+    "mrs r0, psp\n"
+    "b 2f\n"
+    "1: mrs r0, msp\n"
+    "2: ldr r1, 3f\n"
+    "bx r1\n"
+    ".balign 4\n"
+    "3: .word pt_qp_hardfault\n"
+  );
+}
+#else
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
@@ -97,6 +115,7 @@ void HardFault_Handler(void)
     /* USER CODE END W1_HardFault_IRQn 0 */
   }
 }
+#endif
 
 /**
   * @brief This function handles System service call via SWI instruction.
