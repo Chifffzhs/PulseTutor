@@ -1,0 +1,344 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4
+IMU t_ms=81 available=1 cause=ok
+HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=1 beat=0 due_ms=5181 at_ms=5182 edge=1
+CUE id=1 beat=1 due_ms=5752 at_ms=5752 edge=1
+CUE id=1 beat=2 due_ms=6324 at_ms=6332 edge=1
+CUE id=1 beat=3 due_ms=6895 at_ms=6902 edge=1
+TAP edge=7392 accepted=7412
+CUE id=1 beat=4 due_ms=7467 at_ms=7472 edge=1
+CUE id=1 beat=5 due_ms=8038 at_ms=8042 edge=1
+TAP edge=8032 accepted=8052
+CUE id=1 beat=6 due_ms=8610 at_ms=8612 edge=1
+TAP edge=8612 accepted=8632
+CUE id=1 beat=7 due_ms=9181 at_ms=9181 edge=1
+TAP edge=9201 accepted=9221
+CUE id=1 beat=8 due_ms=9752 at_ms=9761 edge=1
+TAP edge=9841 accepted=9861
+HEART t_ms=10011 records=0 imu=1 tap_miss=3933 cue_miss=8853 adc_miss=0 imu_miss=10 busy_pm=605 ore=0 rx_drop=0 out_drop=0
+CUE id=1 beat=9 due_ms=10324 at_ms=10331 edge=1
+MOTION id=1 mask=64 t_ms=10842
+TAP edge=10841 accepted=10861
+CUE id=1 beat=10 due_ms=10895 at_ms=10901 edge=1
+CUE id=1 beat=11 due_ms=11467 at_ms=11471 edge=1
+TAP edge=11531 accepted=11551
+STORE id=1 ok=1 time_us=12245 offset=40 op=1 status=0 flags=0
+1,1,-75,EARLY,105,0
+TAP edge=11621 accepted=11641
+1,2,-6,ON,105,0
+1,3,2,ON,105,0
+1,4,20,ON,105,0
+1,5,89,LATE,105,0
+1,6,,MISS,105,0
+1,7,,MOTION,105,1
+1,8,64,LATE,105,0
+SUMMARY id=1 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=42.67 saved=1
+HEART t_ms=15011 records=1 imu=1 tap_miss=5932 cue_miss=13352 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+HEART t_ms=20011 records=1 imu=1 tap_miss=7932 cue_miss=17852 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=2 beat=0 due_ms=20181 at_ms=20181 edge=1
+CUE id=2 beat=1 due_ms=20752 at_ms=20761 edge=1
+CUE id=2 beat=2 due_ms=21324 at_ms=21331 edge=1
+CUE id=2 beat=3 due_ms=21895 at_ms=21901 edge=1
+TAP edge=22391 accepted=22411
+CUE id=2 beat=4 due_ms=22467 at_ms=22471 edge=1
+CUE id=2 beat=5 due_ms=23038 at_ms=23041 edge=1
+TAP edge=23031 accepted=23051
+CUE id=2 beat=6 due_ms=23610 at_ms=23611 edge=1
+TAP edge=23611 accepted=23631
+CUE id=2 beat=7 due_ms=24181 at_ms=24181 edge=1
+TAP edge=24201 accepted=24221
+CUE id=2 beat=8 due_ms=24752 at_ms=24761 edge=1
+TAP edge=24841 accepted=24861
+HEART t_ms=25011 records=1 imu=1 tap_miss=9931 cue_miss=22351 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=2 beat=9 due_ms=25324 at_ms=25331 edge=1
+MOTION id=2 mask=64 t_ms=25842
+TAP edge=25831 accepted=25851
+CUE id=2 beat=10 due_ms=25895 at_ms=25901 edge=1
+CUE id=2 beat=11 due_ms=26467 at_ms=26471 edge=1
+TAP edge=26531 accepted=26551
+STORE id=2 ok=1 time_us=12275 offset=88 op=1 status=0 flags=0
+2,1,-76,EARLY,105,0
+TAP edge=26621 accepted=26641
+2,2,-7,ON,105,0
+2,3,1,ON,105,0
+2,4,20,ON,105,0
+2,5,89,LATE,105,0
+2,6,,MISS,105,0
+2,7,,MOTION,105,1
+2,8,64,LATE,105,0
+SUMMARY id=2 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=42.83 saved=1
+HEART t_ms=30011 records=2 imu=1 tap_miss=11930 cue_miss=26850 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=3 beat=0 due_ms=30182 at_ms=30191 edge=1
+CUE id=3 beat=1 due_ms=30753 at_ms=30761 edge=1
+CUE id=3 beat=2 due_ms=31325 at_ms=31331 edge=1
+CUE id=3 beat=3 due_ms=31896 at_ms=31901 edge=1
+TAP edge=32401 accepted=32421
+CUE id=3 beat=4 due_ms=32468 at_ms=32471 edge=1
+CUE id=3 beat=5 due_ms=33039 at_ms=33041 edge=1
+TAP edge=33041 accepted=33061
+CUE id=3 beat=6 due_ms=33611 at_ms=33611 edge=1
+TAP edge=33621 accepted=33641
+CUE id=3 beat=7 due_ms=34182 at_ms=34191 edge=1
+TAP edge=34211 accepted=34231
+CUE id=3 beat=8 due_ms=34753 at_ms=34761 edge=1
+TAP edge=34851 accepted=34871
+HEART t_ms=35011 records=2 imu=1 tap_miss=13929 cue_miss=31349 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=3 beat=9 due_ms=35325 at_ms=35331 edge=1
+MOTION id=3 mask=64 t_ms=35852
+TAP edge=35841 accepted=35861
+CUE id=3 beat=10 due_ms=35896 at_ms=35901 edge=1
+CUE id=3 beat=11 due_ms=36468 at_ms=36471 edge=1
+TAP edge=36541 accepted=36561
+STORE id=3 ok=1 time_us=12325 offset=136 op=1 status=0 flags=0
+3,1,-67,EARLY,105,0
+TAP edge=36621 accepted=36641
+3,2,2,ON,105,0
+3,3,10,ON,105,0
+3,4,29,LATE,105,0
+3,5,98,LATE,105,0
+3,6,,MISS,105,0
+3,7,,MOTION,105,1
+3,8,73,LATE,105,0
+SUMMARY id=3 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=40011 records=3 imu=1 tap_miss=15928 cue_miss=35848 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=4 beat=0 due_ms=40181 at_ms=40181 edge=1
+CUE id=4 beat=1 due_ms=40752 at_ms=40761 edge=1
+CUE id=4 beat=2 due_ms=41324 at_ms=41331 edge=1
+CUE id=4 beat=3 due_ms=41895 at_ms=41901 edge=1
+TAP edge=42391 accepted=42411
+CUE id=4 beat=4 due_ms=42467 at_ms=42471 edge=1
+CUE id=4 beat=5 due_ms=43038 at_ms=43041 edge=1
+TAP edge=43031 accepted=43051
+CUE id=4 beat=6 due_ms=43610 at_ms=43611 edge=1
+TAP edge=43611 accepted=43631
+CUE id=4 beat=7 due_ms=44181 at_ms=44181 edge=1
+TAP edge=44201 accepted=44221
+CUE id=4 beat=8 due_ms=44752 at_ms=44761 edge=1
+TAP edge=44841 accepted=44861
+HEART t_ms=45011 records=3 imu=1 tap_miss=17927 cue_miss=40347 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=4 beat=9 due_ms=45324 at_ms=45331 edge=1
+MOTION id=4 mask=64 t_ms=45842
+TAP edge=45831 accepted=45851
+CUE id=4 beat=10 due_ms=45895 at_ms=45901 edge=1
+CUE id=4 beat=11 due_ms=46467 at_ms=46471 edge=1
+TAP edge=46531 accepted=46551
+STORE id=4 ok=1 time_us=13358 offset=184 op=1 status=0 flags=0
+TAP edge=46621 accepted=46633
+4,1,-76,EARLY,105,0
+4,2,-7,ON,105,0
+4,3,1,ON,105,0
+4,4,20,ON,105,0
+4,5,89,LATE,105,0
+4,6,,MISS,105,0
+4,7,,MOTION,105,1
+4,8,64,LATE,105,0
+SUMMARY id=4 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=42.83 saved=1
+HEART t_ms=50011 records=4 imu=1 tap_miss=19926 cue_miss=44846 adc_miss=0 imu_miss=10 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=5 beat=0 due_ms=50182 at_ms=50191 edge=1
+CUE id=5 beat=1 due_ms=50753 at_ms=50761 edge=1
+CUE id=5 beat=2 due_ms=51325 at_ms=51331 edge=1
+CUE id=5 beat=3 due_ms=51896 at_ms=51901 edge=1
+TAP edge=52401 accepted=52421
+CUE id=5 beat=4 due_ms=52468 at_ms=52471 edge=1
+CUE id=5 beat=5 due_ms=53039 at_ms=53041 edge=1
+TAP edge=53041 accepted=53061
+CUE id=5 beat=6 due_ms=53611 at_ms=53611 edge=1
+TAP edge=53621 accepted=53641
+CUE id=5 beat=7 due_ms=54182 at_ms=54191 edge=1
+TAP edge=54211 accepted=54231
+CUE id=5 beat=8 due_ms=54753 at_ms=54761 edge=1
+TAP edge=54851 accepted=54871
+HEART t_ms=55011 records=4 imu=1 tap_miss=21926 cue_miss=49346 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=5 beat=9 due_ms=55325 at_ms=55331 edge=1
+MOTION id=5 mask=64 t_ms=55852
+TAP edge=55841 accepted=55861
+CUE id=5 beat=10 due_ms=55896 at_ms=55901 edge=1
+CUE id=5 beat=11 due_ms=56468 at_ms=56471 edge=1
+TAP edge=56541 accepted=56561
+STORE id=5 ok=1 time_us=13353 offset=232 op=1 status=0 flags=0
+TAP edge=56621 accepted=56633
+5,1,-67,EARLY,105,0
+5,2,2,ON,105,0
+5,3,10,ON,105,0
+5,4,29,LATE,105,0
+5,5,98,LATE,105,0
+5,6,,MISS,105,0
+5,7,,MOTION,105,1
+5,8,73,LATE,105,0
+SUMMARY id=5 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=60011 records=5 imu=1 tap_miss=23925 cue_miss=53845 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=6 beat=0 due_ms=60182 at_ms=60191 edge=1
+CUE id=6 beat=1 due_ms=60753 at_ms=60761 edge=1
+CUE id=6 beat=2 due_ms=61325 at_ms=61331 edge=1
+CUE id=6 beat=3 due_ms=61896 at_ms=61901 edge=1
+TAP edge=62401 accepted=62421
+CUE id=6 beat=4 due_ms=62468 at_ms=62471 edge=1
+CUE id=6 beat=5 due_ms=63039 at_ms=63041 edge=1
+TAP edge=63041 accepted=63061
+CUE id=6 beat=6 due_ms=63611 at_ms=63611 edge=1
+TAP edge=63621 accepted=63641
+CUE id=6 beat=7 due_ms=64182 at_ms=64191 edge=1
+TAP edge=64211 accepted=64231
+CUE id=6 beat=8 due_ms=64753 at_ms=64761 edge=1
+TAP edge=64851 accepted=64871
+HEART t_ms=65011 records=5 imu=1 tap_miss=25924 cue_miss=58344 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=6 beat=9 due_ms=65325 at_ms=65331 edge=1
+MOTION id=6 mask=64 t_ms=65852
+TAP edge=65841 accepted=65861
+CUE id=6 beat=10 due_ms=65896 at_ms=65901 edge=1
+CUE id=6 beat=11 due_ms=66468 at_ms=66471 edge=1
+TAP edge=66541 accepted=66561
+STORE id=6 ok=1 time_us=13423 offset=280 op=1 status=0 flags=0
+TAP edge=66621 accepted=66633
+6,1,-67,EARLY,105,0
+6,2,2,ON,105,0
+6,3,10,ON,105,0
+6,4,29,LATE,105,0
+6,5,98,LATE,105,0
+6,6,,MISS,105,0
+6,7,,MOTION,105,1
+6,8,73,LATE,105,0
+SUMMARY id=6 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=70011 records=6 imu=1 tap_miss=27923 cue_miss=62843 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=7 beat=0 due_ms=70182 at_ms=70191 edge=1
+CUE id=7 beat=1 due_ms=70753 at_ms=70761 edge=1
+CUE id=7 beat=2 due_ms=71325 at_ms=71331 edge=1
+CUE id=7 beat=3 due_ms=71896 at_ms=71901 edge=1
+TAP edge=72401 accepted=72421
+CUE id=7 beat=4 due_ms=72468 at_ms=72471 edge=1
+CUE id=7 beat=5 due_ms=73039 at_ms=73041 edge=1
+TAP edge=73041 accepted=73061
+CUE id=7 beat=6 due_ms=73611 at_ms=73611 edge=1
+TAP edge=73621 accepted=73641
+CUE id=7 beat=7 due_ms=74182 at_ms=74191 edge=1
+TAP edge=74211 accepted=74231
+CUE id=7 beat=8 due_ms=74753 at_ms=74761 edge=1
+TAP edge=74851 accepted=74871
+HEART t_ms=75011 records=6 imu=1 tap_miss=29922 cue_miss=67342 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=7 beat=9 due_ms=75325 at_ms=75331 edge=1
+MOTION id=7 mask=64 t_ms=75852
+TAP edge=75841 accepted=75861
+CUE id=7 beat=10 due_ms=75896 at_ms=75901 edge=1
+CUE id=7 beat=11 due_ms=76468 at_ms=76471 edge=1
+TAP edge=76541 accepted=76561
+STORE id=7 ok=1 time_us=13455 offset=328 op=1 status=0 flags=0
+TAP edge=76621 accepted=76633
+7,1,-67,EARLY,105,0
+7,2,2,ON,105,0
+7,3,10,ON,105,0
+7,4,29,LATE,105,0
+7,5,98,LATE,105,0
+7,6,,MISS,105,0
+7,7,,MOTION,105,1
+7,8,73,LATE,105,0
+SUMMARY id=7 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=80011 records=7 imu=1 tap_miss=31921 cue_miss=71841 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=8 beat=0 due_ms=80182 at_ms=80191 edge=1
+CUE id=8 beat=1 due_ms=80753 at_ms=80761 edge=1
+CUE id=8 beat=2 due_ms=81325 at_ms=81331 edge=1
+CUE id=8 beat=3 due_ms=81896 at_ms=81901 edge=1
+TAP edge=82401 accepted=82421
+CUE id=8 beat=4 due_ms=82468 at_ms=82471 edge=1
+CUE id=8 beat=5 due_ms=83039 at_ms=83041 edge=1
+TAP edge=83041 accepted=83061
+CUE id=8 beat=6 due_ms=83611 at_ms=83611 edge=1
+TAP edge=83621 accepted=83641
+CUE id=8 beat=7 due_ms=84182 at_ms=84191 edge=1
+TAP edge=84211 accepted=84231
+CUE id=8 beat=8 due_ms=84753 at_ms=84761 edge=1
+TAP edge=84851 accepted=84871
+HEART t_ms=85011 records=7 imu=1 tap_miss=33921 cue_miss=76341 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=8 beat=9 due_ms=85325 at_ms=85331 edge=1
+MOTION id=8 mask=64 t_ms=85852
+TAP edge=85841 accepted=85861
+CUE id=8 beat=10 due_ms=85896 at_ms=85901 edge=1
+CUE id=8 beat=11 due_ms=86468 at_ms=86471 edge=1
+TAP edge=86541 accepted=86561
+STORE id=8 ok=1 time_us=13490 offset=376 op=1 status=0 flags=0
+TAP edge=86621 accepted=86633
+8,1,-67,EARLY,105,0
+8,2,2,ON,105,0
+8,3,10,ON,105,0
+8,4,29,LATE,105,0
+8,5,98,LATE,105,0
+8,6,,MISS,105,0
+8,7,,MOTION,105,1
+8,8,73,LATE,105,0
+SUMMARY id=8 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=90011 records=8 imu=1 tap_miss=35920 cue_miss=80840 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=9 beat=0 due_ms=90182 at_ms=90191 edge=1
+CUE id=9 beat=1 due_ms=90753 at_ms=90761 edge=1
+CUE id=9 beat=2 due_ms=91325 at_ms=91331 edge=1
+CUE id=9 beat=3 due_ms=91896 at_ms=91901 edge=1
+TAP edge=92401 accepted=92421
+CUE id=9 beat=4 due_ms=92468 at_ms=92471 edge=1
+CUE id=9 beat=5 due_ms=93039 at_ms=93041 edge=1
+TAP edge=93041 accepted=93061
+CUE id=9 beat=6 due_ms=93611 at_ms=93611 edge=1
+TAP edge=93621 accepted=93641
+CUE id=9 beat=7 due_ms=94182 at_ms=94191 edge=1
+TAP edge=94211 accepted=94231
+CUE id=9 beat=8 due_ms=94753 at_ms=94761 edge=1
+TAP edge=94851 accepted=94871
+HEART t_ms=95011 records=8 imu=1 tap_miss=37920 cue_miss=85340 adc_miss=0 imu_miss=11 busy_pm=494 ore=0 rx_drop=0 out_drop=0
+CUE id=9 beat=9 due_ms=95325 at_ms=95331 edge=1
+MOTION id=9 mask=64 t_ms=95852
+TAP edge=95841 accepted=95861
+CUE id=9 beat=10 due_ms=95896 at_ms=95901 edge=1
+CUE id=9 beat=11 due_ms=96468 at_ms=96471 edge=1
+TAP edge=96541 accepted=96561
+STORE id=9 ok=1 time_us=13486 offset=424 op=1 status=0 flags=0
+TAP edge=96621 accepted=96633
+9,1,-67,EARLY,105,0
+9,2,2,ON,105,0
+9,3,10,ON,105,0
+9,4,29,LATE,105,0
+9,5,98,LATE,105,0
+9,6,,MISS,105,0
+9,7,,MOTION,105,1
+9,8,73,LATE,105,0
+SUMMARY id=9 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=100011 records=8 imu=1 tap_miss=39919 cue_miss=89839 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=10 beat=0 due_ms=100182 at_ms=100191 edge=1
+CUE id=10 beat=1 due_ms=100753 at_ms=100761 edge=1
+CUE id=10 beat=2 due_ms=101325 at_ms=101331 edge=1
+CUE id=10 beat=3 due_ms=101896 at_ms=101901 edge=1
+TAP edge=102401 accepted=102421
+CUE id=10 beat=4 due_ms=102468 at_ms=102471 edge=1
+CUE id=10 beat=5 due_ms=103039 at_ms=103041 edge=1
+TAP edge=103041 accepted=103061
+CUE id=10 beat=6 due_ms=103611 at_ms=103611 edge=1
+TAP edge=103621 accepted=103641
+CUE id=10 beat=7 due_ms=104182 at_ms=104191 edge=1
+TAP edge=104211 accepted=104231
+CUE id=10 beat=8 due_ms=104753 at_ms=104761 edge=1
+TAP edge=104851 accepted=104871
+HEART t_ms=105011 records=8 imu=1 tap_miss=41918 cue_miss=94338 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0
+CUE id=10 beat=9 due_ms=105325 at_ms=105331 edge=1
+MOTION id=10 mask=64 t_ms=105852
+TAP edge=105841 accepted=105861
+CUE id=10 beat=10 due_ms=105896 at_ms=105901 edge=1
+CUE id=10 beat=11 due_ms=106468 at_ms=106471 edge=1
+TAP edge=106541 accepted=106561
+STORE id=10 ok=1 time_us=14908 offset=472 op=1 status=0 flags=0
+TAP edge=106621 accepted=106634
+10,1,-67,EARLY,105,0
+10,2,2,ON,105,0
+10,3,10,ON,105,0
+10,4,29,LATE,105,0
+10,5,98,LATE,105,0
+10,6,,MISS,105,0
+10,7,,MOTION,105,1
+10,8,73,LATE,105,0
+SUMMARY id=10 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+HEART t_ms=110011 records=8 imu=1 tap_miss=43917 cue_miss=98837 adc_miss=0 imu_miss=11 busy_pm=495 ore=0 rx_drop=0 out_drop=0

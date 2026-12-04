@@ -1,0 +1,4 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=8 t_ms=10
+IMU t_ms=83 available=1 cause=ok
+FATAL QP 450 qf_time
+FATAL QP 630 qf_port

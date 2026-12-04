@@ -1,0 +1,104 @@
+{
+  "adc_imu_trace": {
+    "adc": {
+      "width_us": {
+        "n": 12277,
+        "min": 1066.975,
+        "avg": 10033.239472183759,
+        "p99": 10265.325,
+        "max": 11863.975
+      },
+      "jitter_us": {
+        "n": 12276,
+        "min": -6165.975,
+        "avg": -0.10604227761485853,
+        "p99": 2.8250000000007276,
+        "max": 7532.424999999999
+      }
+    },
+    "imu": {
+      "width_us": {
+        "n": 24544,
+        "min": 4017.65,
+        "avg": 4719.487477591265,
+        "p99": 6048.125,
+        "max": 42836.85
+      },
+      "jitter_us": {
+        "n": 24543,
+        "min": -3535.7,
+        "avg": 3.8354846595764838,
+        "p99": 0.7999999999992724,
+        "max": 34862.575
+      }
+    }
+  },
+  "tap_latency_us": {
+    "n": 56,
+    "min": 20804.875,
+    "avg": 25217.259374999998,
+    "p99": 29169.65,
+    "max": 29169.65
+  },
+  "tap_mcu_ms": {
+    "n": 56,
+    "min": 20,
+    "avg": 20.0,
+    "p99": 20,
+    "max": 20
+  },
+  "raw_taps": 56,
+  "pin_accepts": 56,
+  "cue_pulse_us": {
+    "n": 96,
+    "min": 39993.175,
+    "avg": 45121.78072916667,
+    "p99": 49997.45,
+    "max": 49997.45
+  },
+  "cue_error_ms": {
+    "n": 96,
+    "min": 0,
+    "avg": 4.479166666666667,
+    "p99": 9,
+    "max": 9
+  },
+  "cue_missing_edge": 0,
+  "flash_pulse_us": {
+    "n": 8,
+    "min": 12198.375,
+    "avg": 12810.271875,
+    "p99": 13442.875,
+    "max": 13442.875
+  },
+  "status_reply_us": {
+    "n": 8,
+    "min": 1218,
+    "avg": 1624.875,
+    "p99": 2628,
+    "max": 2628
+  },
+  "busy_permille": {
+    "n": 47,
+    "min": 493,
+    "avg": 499.78723404255317,
+    "p99": 647,
+    "max": 647
+  },
+  "history": {
+    "score_rows": 64,
+    "complete_exports": 4,
+    "complete_rows": 104,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "overlap": {
+    "exports": 4,
+    "decoded_lines": 417,
+    "framing_errors": 0,
+    "in_export_latency_us": {
+      "n": 0
+    }
+  }
+}

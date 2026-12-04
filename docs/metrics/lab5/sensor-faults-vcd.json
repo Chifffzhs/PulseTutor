@@ -1,0 +1,29 @@
+{
+  "fault-countin": {
+    "stimulus_onset_ms": 6050.0,
+    "stimulus_restore_ms": 7050.0,
+    "fault_uart_ms": 6074.603825,
+    "recovery_uart_ms": 7088.49745,
+    "fault_delay_ms": 24.603825000000143,
+    "recovery_delay_ms": 38.497449999999844,
+    "framing_errors": 0
+  },
+  "fault-play": {
+    "stimulus_onset_ms": 8580.0,
+    "stimulus_restore_ms": 9780.0,
+    "fault_uart_ms": 8604.549875,
+    "recovery_uart_ms": 9818.365075,
+    "fault_delay_ms": 24.54987500000061,
+    "recovery_delay_ms": 38.365074999999706,
+    "framing_errors": 0
+  },
+  "clamp": {
+    "stimulus_onset_ms": 8530.0,
+    "stimulus_restore_ms": 9730.0,
+    "fault_uart_ms": 8553.599925,
+    "recovery_uart_ms": 9768.443125,
+    "fault_delay_ms": 23.59992500000044,
+    "recovery_delay_ms": 38.44312499999978,
+    "framing_errors": 0
+  }
+}

@@ -1,6 +1,6 @@
 [wokwi]
 version = 1
-firmware = "docs/lab4/measured/firmware.hex"
-elf = "docs/lab4/measured/firmware.elf"
+firmware = "docs/lab5/measured/firmware.hex"
+elf = "docs/lab5/measured/firmware.elf"
 vcdFile = "capture.vcd"
 rfc2217ServerPort = 48739

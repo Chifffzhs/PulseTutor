@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "author": "PulseTutor",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "nucleo",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "tapPull",
+      "top": 222,
+      "left": 435,
+      "attrs": {
+        "value": "1500"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "sclPull",
+      "top": -178,
+      "left": 300,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "sdaPull",
+      "top": -150,
+      "left": 300,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic",
+      "top": -160,
+      "left": -270,
+      "attrs": {
+        "channelNames": "CUE,IMU,FLASH,TX,TAP,ADC,TAP_ACCEPT,FAULT",
+        "bufferSize": "5000000"
+      }
+    },
+    {
+      "type": "chip-pt-round",
+      "id": "bench",
+      "top": 0,
+      "left": 345,
+      "attrs": {
+        "faultMs": "8530",
+        "faultDuration": "1200",
+        "clampSda": "1",
+        "tempoBpm": "105",
+        "switchTempo": "0"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "bench:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "bench:SCL",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "bench:SDA",
+      "green",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "sclPull:1",
+      "red",
+      []
+    ],
+    [
+      "sclPull:2",
+      "bench:SCL",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "sdaPull:1",
+      "red",
+      []
+    ],
+    [
+      "sdaPull:2",
+      "bench:SDA",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PA0",
+      "bench:TEMPO",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PB0",
+      "bench:TAP",
+      "violet",
+      []
+    ],
+    [
+      "bench:TAP",
+      "tapPull:1",
+      "violet",
+      []
+    ],
+    [
+      "tapPull:2",
+      "nucleo:GND.1",
+      "black",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "logic:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA5",
+      "logic:D0",
+      "yellow",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "logic:D3",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB0",
+      "logic:D4",
+      "violet",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "logic:D5",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PA4",
+      "logic:D6",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB1",
+      "logic:D1",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PB2",
+      "logic:D2",
+      "gray",
+      []
+    ],
+    [
+      "bench:FAULT",
+      "logic:D7",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA5",
+      "bench:CUE",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "bench:CLAMP",
+      "blue",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

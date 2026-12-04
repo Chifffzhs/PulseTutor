@@ -1,0 +1,7 @@
+EXP BOOT
+EXP starve a=0 b=0 c=450
+EXP Middle a=170 b=122876 c=0
+EXP Worker a=173 b=122876 c=0
+EXP IDLE a=11412 b=122876 c=0
+EXP Control a=108188 b=122876 c=0
+EXP END

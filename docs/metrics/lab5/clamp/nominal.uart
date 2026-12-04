@@ -1,0 +1,62 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4
+IMU t_ms=81 available=1 cause=ok
+HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=1 beat=0 due_ms=5181 at_ms=5182 edge=1
+CUE id=1 beat=1 due_ms=5752 at_ms=5752 edge=1
+CUE id=1 beat=2 due_ms=6324 at_ms=6332 edge=1
+CUE id=1 beat=3 due_ms=6895 at_ms=6902 edge=1
+TAP edge=7392 accepted=7412
+CUE id=1 beat=4 due_ms=7467 at_ms=7472 edge=1
+CUE id=1 beat=5 due_ms=8038 at_ms=8042 edge=1
+TAP edge=8032 accepted=8052
+IMU t_ms=8546 available=0 cause=timeout
+ABORT sensor
+ERR inputs
+TAP edge=8617 accepted=8637
+TAP edge=9207 accepted=9227
+IMU t_ms=9756 available=1 cause=ok
+OK START
+TAP edge=9842 accepted=9862
+CUE id=2 beat=0 due_ms=9923 at_ms=9932 edge=1
+HEART t_ms=10012 records=0 imu=1 tap_miss=3933 cue_miss=8853 adc_miss=0 imu_miss=11 busy_pm=527 ore=0 rx_drop=0 out_drop=0
+CUE id=2 beat=1 due_ms=10494 at_ms=10502 edge=1
+CUE id=2 beat=2 due_ms=11066 at_ms=11072 edge=1
+CUE id=2 beat=3 due_ms=11637 at_ms=11642 edge=1
+TAP edge=12142 accepted=12162
+CUE id=2 beat=4 due_ms=12209 at_ms=12212 edge=1
+CUE id=2 beat=5 due_ms=12780 at_ms=12782 edge=1
+TAP edge=12782 accepted=12802
+CUE id=2 beat=6 due_ms=13352 at_ms=13352 edge=1
+TAP edge=13362 accepted=13382
+CUE id=2 beat=7 due_ms=13923 at_ms=13932 edge=1
+TAP edge=13952 accepted=13972
+CUE id=2 beat=8 due_ms=14494 at_ms=14502 edge=1
+TAP edge=14592 accepted=14612
+HEART t_ms=15012 records=0 imu=1 tap_miss=5933 cue_miss=13353 adc_miss=0 imu_miss=11 busy_pm=644 ore=0 rx_drop=0 out_drop=0
+CUE id=2 beat=9 due_ms=15066 at_ms=15072 edge=1
+MOTION id=2 mask=64 t_ms=15593
+TAP edge=15582 accepted=15602
+CUE id=2 beat=10 due_ms=15637 at_ms=15642 edge=1
+CUE id=2 beat=11 due_ms=16209 at_ms=16212 edge=1
+TAP edge=16282 accepted=16302
+STORE id=2 ok=1 time_us=18452 offset=40 op=1 status=0 flags=0
+2,1,-67,EARLY,105,0
+2,2,2,ON,105,0
+2,3,10,ON,105,0
+2,4,29,LATE,105,0
+2,5,98,LATE,105,0
+2,6,,MISS,105,0
+2,7,,MOTION,105,1
+2,8,73,LATE,105,0
+SUMMARY id=2 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1
+STAT name=tap n=1720 min_us=24 avg_us=33 max_us=637
+STAT name=cue n=1805 min_us=53 avg_us=65 max_us=777
+STAT name=adc n=823 min_us=56 avg_us=131 max_us=319
+STAT name=imu n=1638 min_us=1106 avg_us=5819 max_us=42911
+STAT name=cmd n=4 min_us=64 avg_us=200 max_us=281
+STAT name=store n=1 min_us=18452 avg_us=18452 max_us=18452
+STAT name=tx n=0 min_us=0 avg_us=0 max_us=0
+STAT name=loop n=1810 min_us=113 avg_us=317 max_us=1484
+MEM msp_peak=648 boot_adc_ms=8 boot_imu_ms=16
+JITTER tap=-876,23015 cue=-437,24016 adc=-10007,15023 imu=-2046,34856

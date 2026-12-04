@@ -1,0 +1,46 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4
+IMU t_ms=81 available=1 cause=ok
+HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0
+OK START
+CUE id=1 beat=0 due_ms=5180 at_ms=5182 edge=1
+CUE id=1 beat=1 due_ms=5751 at_ms=5752 edge=1
+CUE id=1 beat=2 due_ms=6323 at_ms=6332 edge=1
+CUE id=1 beat=3 due_ms=6894 at_ms=6902 edge=1
+TAP edge=7392 accepted=7412
+CUE id=1 beat=4 due_ms=7466 at_ms=7472 edge=1
+CUE id=1 beat=5 due_ms=8037 at_ms=8042 edge=1
+TAP edge=8032 accepted=8052
+CUE id=1 beat=6 due_ms=8609 at_ms=8612 edge=1
+TAP edge=8612 accepted=8632
+CUE id=1 beat=7 due_ms=9180 at_ms=9181 edge=1
+TAP edge=9201 accepted=9221
+CUE id=1 beat=8 due_ms=9751 at_ms=9751 edge=1
+TAP edge=9841 accepted=9861
+HEART t_ms=10011 records=0 imu=1 tap_miss=3933 cue_miss=8853 adc_miss=0 imu_miss=10 busy_pm=605 ore=0 rx_drop=0 out_drop=0
+CUE id=1 beat=9 due_ms=10323 at_ms=10331 edge=1
+MOTION id=1 mask=64 t_ms=10842
+TAP edge=10841 accepted=10861
+CUE id=1 beat=10 due_ms=10894 at_ms=10901 edge=1
+CUE id=1 beat=11 due_ms=11466 at_ms=11471 edge=1
+TAP edge=11531 accepted=11551
+STORE id=1 ok=1 time_us=12245 offset=40 op=1 status=0 flags=0
+1,1,-74,EARLY,105,0
+1,2,-5,ON,105,0
+1,3,3,ON,105,0
+1,4,21,ON,105,0
+1,5,90,LATE,105,0
+1,6,,MISS,105,0
+1,7,,MOTION,105,1
+1,8,65,LATE,105,0
+SUMMARY id=1 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=43.00 saved=1
+QSTAT data_min=8 print_min=5 control_peak=2 console_peak=2 sensor_peak=2 storage_peak=1 isr_drop=0 sample_drop=10 wait_max_us=24
+STAT name=tap n=1248 min_us=24 avg_us=32 max_us=601
+STAT name=cue n=1333 min_us=53 avg_us=63 max_us=740
+STAT name=adc n=589 min_us=56 avg_us=122 max_us=319
+STAT name=imu n=1167 min_us=4700 avg_us=5836 max_us=42911
+STAT name=cmd n=3 min_us=64 avg_us=429 max_us=945
+STAT name=store n=1 min_us=12245 avg_us=12245 max_us=12245
+STAT name=tx n=0 min_us=0 avg_us=0 max_us=0
+STAT name=loop n=1338 min_us=113 avg_us=281 max_us=1455
+MEM msp_peak=648 boot_adc_ms=8 boot_imu_ms=16
+JITTER tap=-876,9793 cue=-437,10792 adc=-3670,7532 imu=-353,34856

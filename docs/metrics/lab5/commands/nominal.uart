@@ -1,0 +1,30 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4
+IMU t_ms=81 available=1 cause=ok
+HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0
+HELP STATUS START ABORT HISTORY STATS STRESS=2..10 TASKS STACK QSTAT
+ERR input
+ERR command
+OK START
+ERR busy
+OK ABORT
+OK START
+CUE id=2 beat=0 due_ms=5239 at_ms=5242 edge=1
+CUE id=2 beat=1 due_ms=5810 at_ms=5812 edge=1
+CUE id=2 beat=2 due_ms=6382 at_ms=6382 edge=1
+CUE id=2 beat=3 due_ms=6953 at_ms=6962 edge=1
+TAP edge=7452 accepted=7472
+CUE id=2 beat=4 due_ms=7525 at_ms=7532 edge=1
+STATUS state=PLAY bpm=105 locked=105 imu=1 records=0 t_ms=7546 reply_us=1251
+OK ABORT
+STATUS state=IDLE bpm=105 locked=0 imu=1 records=0 t_ms=7572 reply_us=850
+HISTORY EMPTY
+STAT name=tap n=838 min_us=24 avg_us=30 max_us=592
+STAT name=cue n=923 min_us=53 avg_us=62 max_us=742
+STAT name=adc n=381 min_us=56 avg_us=111 max_us=319
+STAT name=imu n=750 min_us=5700 avg_us=6279 max_us=42911
+STAT name=cmd n=11 min_us=64 avg_us=301 max_us=757
+STAT name=store n=0 min_us=0 avg_us=0 max_us=0
+STAT name=tx n=0 min_us=0 avg_us=0 max_us=0
+STAT name=loop n=928 min_us=113 avg_us=277 max_us=1455
+MEM msp_peak=648 boot_adc_ms=8 boot_imu_ms=16
+JITTER tap=-876,9793 cue=-437,10792 adc=-7614,7532 imu=-2012,34856

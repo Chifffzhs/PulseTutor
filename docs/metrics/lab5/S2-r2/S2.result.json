@@ -1,0 +1,194 @@
+{
+  "scenario": "S2",
+  "interval_ms": 1160009,
+  "target_ms": 3600000,
+  "boot_lines": 1,
+  "continuous": true,
+  "available_at_each_heart": true,
+  "first_measured_heart_ms": 5012,
+  "last_measured_heart_ms": 1165021,
+  "heartbeats": 233,
+  "starts_sent": 38,
+  "starts_accepted": 38,
+  "prefill_timed_out": false,
+  "start_rejected": 0,
+  "completed_attempts": [
+    {
+      "id": 1,
+      "saved": true
+    },
+    {
+      "id": 2,
+      "saved": true
+    },
+    {
+      "id": 3,
+      "saved": true
+    },
+    {
+      "id": 4,
+      "saved": true
+    },
+    {
+      "id": 5,
+      "saved": true
+    },
+    {
+      "id": 6,
+      "saved": true
+    },
+    {
+      "id": 7,
+      "saved": true
+    },
+    {
+      "id": 8,
+      "saved": true
+    },
+    {
+      "id": 9,
+      "saved": true
+    },
+    {
+      "id": 10,
+      "saved": true
+    },
+    {
+      "id": 11,
+      "saved": true
+    },
+    {
+      "id": 12,
+      "saved": true
+    },
+    {
+      "id": 13,
+      "saved": true
+    },
+    {
+      "id": 14,
+      "saved": true
+    },
+    {
+      "id": 15,
+      "saved": true
+    },
+    {
+      "id": 16,
+      "saved": true
+    },
+    {
+      "id": 17,
+      "saved": true
+    },
+    {
+      "id": 18,
+      "saved": true
+    },
+    {
+      "id": 19,
+      "saved": true
+    },
+    {
+      "id": 20,
+      "saved": true
+    },
+    {
+      "id": 21,
+      "saved": true
+    },
+    {
+      "id": 22,
+      "saved": true
+    },
+    {
+      "id": 23,
+      "saved": true
+    },
+    {
+      "id": 24,
+      "saved": true
+    },
+    {
+      "id": 25,
+      "saved": true
+    },
+    {
+      "id": 26,
+      "saved": true
+    },
+    {
+      "id": 27,
+      "saved": true
+    },
+    {
+      "id": 28,
+      "saved": true
+    },
+    {
+      "id": 29,
+      "saved": true
+    },
+    {
+      "id": 30,
+      "saved": true
+    },
+    {
+      "id": 31,
+      "saved": true
+    },
+    {
+      "id": 32,
+      "saved": true
+    },
+    {
+      "id": 33,
+      "saved": true
+    },
+    {
+      "id": 34,
+      "saved": true
+    },
+    {
+      "id": 35,
+      "saved": true
+    },
+    {
+      "id": 36,
+      "saved": true
+    },
+    {
+      "id": 37,
+      "saved": true
+    }
+  ],
+  "tap_events": 266,
+  "status_lines": 38,
+  "history_rows": 1102,
+  "final_heartbeat": {
+    "t_ms": 1165021,
+    "records": 8,
+    "imu": 1,
+    "tap_miss": 509879,
+    "cue_miss": 1092304,
+    "adc_miss": 11,
+    "imu_miss": 38,
+    "busy_pm": 487,
+    "ore": 0,
+    "rx_drop": 0,
+    "out_drop": 0
+  },
+  "window_valid": false,
+  "valid": false,
+  "history_exam": {
+    "score_rows": 296,
+    "complete_exports": 19,
+    "complete_rows": 1064,
+    "unfinished_export": true,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "crc_backed_saves": 37,
+  "save_sequence_valid": true,
+  "product_pass": false
+}

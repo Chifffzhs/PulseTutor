@@ -1,0 +1,10 @@
+{
+  "boot": "BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4",
+  "ready": "HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0",
+  "tasks": "KERNEL t_us=5032613 switches=12649 tick_hz=1000 tick_max_us=311 msp_peak=648",
+  "stack": "KERNEL t_us=5067638 switches=12715 tick_hz=1000 tick_max_us=311 msp_peak=648",
+  "start": "OK START",
+  "summary": "SUMMARY id=1 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=44.17 saved=1",
+  "qstat": "QSTAT data_min=8 print_min=5 control_peak=2 console_peak=2 sensor_peak=2 storage_peak=1 isr_drop=0 sample_drop=12 wait_max_us=24",
+  "stats": "JITTER tap=-876,14907 cue=-437,15922 adc=-6026,7827 imu=-2274,34856"
+}

@@ -1,0 +1,10 @@
+{
+  "boot": "BOOT fw=pt-lab5 board=C031C6 storage=1 records=8 t_ms=43",
+  "ready": null,
+  "seed_export": null,
+  "start": null,
+  "store": null,
+  "score": null,
+  "after_store_export": null,
+  "stats": null
+}

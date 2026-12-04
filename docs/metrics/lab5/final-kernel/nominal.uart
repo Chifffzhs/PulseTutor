@@ -1,0 +1,58 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4
+IMU t_ms=81 available=1 cause=ok
+HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0
+TASK name=Control prio=5 elapsed_us=444166
+TASK name=Console prio=4 elapsed_us=1109530
+TASK name=Sensor prio=3 elapsed_us=1858774
+TASK name=Storage prio=2 elapsed_us=699
+TASK name=IDLE prio=0 elapsed_us=1614436
+KERNEL t_us=5032613 switches=12649 tick_hz=1000 tick_max_us=311 msp_peak=648
+STACK task=Control free_words=201
+STACK task=Console free_words=47
+STACK task=Sensor free_words=62
+STACK task=Storage free_words=104
+STACK task=IDLE free_words=76
+KERNEL t_us=5067638 switches=12715 tick_hz=1000 tick_max_us=311 msp_peak=648
+OK START
+CUE id=1 beat=0 due_ms=5247 at_ms=5251 edge=1
+CUE id=1 beat=1 due_ms=5818 at_ms=5821 edge=1
+CUE id=1 beat=2 due_ms=6390 at_ms=6391 edge=1
+CUE id=1 beat=3 due_ms=6961 at_ms=6961 edge=1
+TAP edge=7461 accepted=7481
+CUE id=1 beat=4 due_ms=7533 at_ms=7541 edge=1
+CUE id=1 beat=5 due_ms=8104 at_ms=8111 edge=1
+TAP edge=8101 accepted=8121
+CUE id=1 beat=6 due_ms=8676 at_ms=8681 edge=1
+TAP edge=8681 accepted=8701
+CUE id=1 beat=7 due_ms=9247 at_ms=9251 edge=1
+TAP edge=9271 accepted=9291
+CUE id=1 beat=8 due_ms=9818 at_ms=9821 edge=1
+TAP edge=9911 accepted=9931
+HEART t_ms=10011 records=0 imu=1 tap_miss=3935 cue_miss=8855 adc_miss=0 imu_miss=12 busy_pm=497 ore=0 rx_drop=0 out_drop=0
+CUE id=1 beat=9 due_ms=10390 at_ms=10391 edge=1
+MOTION id=1 mask=64 t_ms=10912
+TAP edge=10901 accepted=10921
+CUE id=1 beat=10 due_ms=10961 at_ms=10961 edge=1
+CUE id=1 beat=11 due_ms=11533 at_ms=11541 edge=1
+TAP edge=11601 accepted=11621
+STORE id=1 ok=1 time_us=12244 offset=40 op=1 status=0 flags=0
+1,1,-72,EARLY,105,0
+1,2,-3,ON,105,0
+1,3,5,ON,105,0
+1,4,24,ON,105,0
+1,5,93,LATE,105,0
+1,6,,MISS,105,0
+1,7,,MOTION,105,1
+1,8,68,LATE,105,0
+SUMMARY id=1 on=3 early=1 late=2 miss=1 motion=1 extra=0 mae_ms=44.17 saved=1
+QSTAT data_min=8 print_min=5 control_peak=2 console_peak=2 sensor_peak=2 storage_peak=1 isr_drop=0 sample_drop=12 wait_max_us=24
+STAT name=tap n=1251 min_us=24 avg_us=31 max_us=469
+STAT name=cue n=1336 min_us=53 avg_us=63 max_us=612
+STAT name=adc n=590 min_us=56 avg_us=73 max_us=95
+STAT name=imu n=1170 min_us=4364 avg_us=5418 max_us=42911
+STAT name=cmd n=3 min_us=64 avg_us=422 max_us=924
+STAT name=store n=1 min_us=12244 avg_us=12244 max_us=12244
+STAT name=tx n=0 min_us=0 avg_us=0 max_us=0
+STAT name=loop n=1341 min_us=113 avg_us=232 max_us=1455
+MEM msp_peak=648 boot_adc_ms=8 boot_imu_ms=16
+JITTER tap=-876,14907 cue=-437,15922 adc=-6026,7827 imu=-2274,34856

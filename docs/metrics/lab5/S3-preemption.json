@@ -1,0 +1,24 @@
+{
+  "n": 16,
+  "sensor_selected_ns": 5024057425,
+  "preempt_ns": 5024416075,
+  "resume_ns": 5025098400,
+  "sensor_wait_us": 682.325,
+  "segments_in_wait": [
+    [
+      5024416075,
+      5
+    ],
+    [
+      5024852975,
+      4
+    ]
+  ],
+  "imu_rise_ns": 4998107525,
+  "imu_fall_ns": 5082020600,
+  "during_flash": false,
+  "window_ns": [
+    5023516075,
+    5026498400
+  ]
+}

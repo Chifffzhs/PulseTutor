@@ -1,0 +1,21 @@
+{
+  "scenario": "S3",
+  "interval_ms": 0,
+  "target_ms": 150000,
+  "boot_lines": 1,
+  "continuous": true,
+  "available_at_each_heart": true,
+  "first_measured_heart_ms": null,
+  "last_measured_heart_ms": 0,
+  "heartbeats": 0,
+  "starts_sent": 0,
+  "starts_accepted": 0,
+  "prefill_timed_out": false,
+  "start_rejected": 0,
+  "completed_attempts": [],
+  "tap_events": 0,
+  "status_lines": 0,
+  "history_rows": 0,
+  "window_valid": false,
+  "valid": false
+}

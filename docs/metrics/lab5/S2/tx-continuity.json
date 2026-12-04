@@ -1,0 +1,48 @@
+{
+  "framing_errors": 0,
+  "last_simulation_ns": 245550443900,
+  "uart_last_heartbeats": [
+    {
+      "start_ms": 215013.67235,
+      "line": "HEART t_ms=210011 records=7 imu=1 tap_miss=83912 cue_miss=188832 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0"
+    },
+    {
+      "start_ms": 220014.7374,
+      "line": "HEART t_ms=215011 records=7 imu=1 tap_miss=85912 cue_miss=193332 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0"
+    },
+    {
+      "start_ms": 225013.470025,
+      "line": "HEART t_ms=220011 records=7 imu=1 tap_miss=87912 cue_miss=197832 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0"
+    },
+    {
+      "start_ms": 225033.955575,
+      "line": "HEART t_ms=225011 records=7 imu=1 tap_miss=89912 cue_miss=202332 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0"
+    },
+    {
+      "start_ms": 230853.2776,
+      "line": "HEART t_ms=230011 records=7 imu=1 tap_miss=91911 cue_miss=206831 adc_miss=0 imu_miss=10 busy_pm=496 ore=0 rx_drop=0 out_drop=0"
+    },
+    {
+      "start_ms": 240012.857275,
+      "line": "SUMMARY id=8 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1"
+    },
+    {
+      "start_ms": 245013.0531,
+      "line": "HEART t_ms=245011 records=8 imu=1 tap_miss=97910 cue_miss=220330 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0"
+    }
+  ],
+  "uart_around_gap": [
+    {
+      "start_ms": 235012.588425,
+      "line": "8,7,,MOTION,105,1"
+    },
+    {
+      "start_ms": 240012.857275,
+      "line": "SUMMARY id=8 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1"
+    },
+    {
+      "start_ms": 245013.0531,
+      "line": "HEART t_ms=245011 records=8 imu=1 tap_miss=97910 cue_miss=220330 adc_miss=0 imu_miss=10 busy_pm=493 ore=0 rx_drop=0 out_drop=0"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "boot": "BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4",
+  "ready": "HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0",
+  "help": "HELP STATUS START ABORT HISTORY STATS STRESS=2..10 TASKS STACK QSTAT",
+  "long": "ERR input",
+  "unknown": "ERR command",
+  "start": "OK START",
+  "busy": "ERR busy",
+  "abort_countin": "OK ABORT",
+  "restart": "OK START",
+  "play": "CUE id=2 beat=4 due_ms=7525 at_ms=7532 edge=1",
+  "status_play": "STATUS state=PLAY bpm=105 locked=105 imu=1 records=0 t_ms=7546 reply_us=1251",
+  "abort_play": "OK ABORT",
+  "status_idle": "STATUS state=IDLE bpm=105 locked=0 imu=1 records=0 t_ms=7572 reply_us=850",
+  "history_empty": "HISTORY EMPTY",
+  "stats": "JITTER tap=-876,9793 cue=-437,10792 adc=-7614,7532 imu=-2012,34856"
+}

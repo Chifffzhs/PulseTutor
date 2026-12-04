@@ -1,0 +1,9 @@
+{
+  "boot": "BOOT fw=pt-lab5 board=C031C6 storage=1 records=8 t_ms=10",
+  "ready": "HEART t_ms=5010 records=8 imu=1 tap_miss=1 cue_miss=3 adc_miss=0 imu_miss=371 busy_pm=977 ore=0 rx_drop=0 out_drop=0",
+  "start_0": "OK START",
+  "fatal": "FATAL QP 450 qf_time",
+  "cue_0_4": null,
+  "summary_0": null,
+  "stats": null
+}

@@ -1,0 +1,2 @@
+BOOT fw=pt-lab5 board=C031C6 storage=1 records=8 t_ms=43
+IMU t_ms=126 available=1 cause=ok

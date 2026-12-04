@@ -1,0 +1,12 @@
+{
+  "boot": "BOOT fw=pt-lab5 board=C031C6 storage=1 records=0 t_ms=4",
+  "ready": "HEART t_ms=5012 records=0 imu=1 tap_miss=1935 cue_miss=4355 adc_miss=0 imu_miss=10 busy_pm=647 ore=0 rx_drop=0 out_drop=0",
+  "start": "OK START",
+  "unavailable": "IMU t_ms=8546 available=0 cause=timeout",
+  "abort": "ABORT sensor",
+  "reject": "ERR inputs",
+  "recover": "IMU t_ms=9756 available=1 cause=ok",
+  "start_again": "OK START",
+  "new_round": "SUMMARY id=2 on=2 early=1 late=3 miss=1 motion=1 extra=0 mae_ms=46.50 saved=1",
+  "stats": "JITTER tap=-876,23015 cue=-437,24016 adc=-10007,15023 imu=-2046,34856"
+}

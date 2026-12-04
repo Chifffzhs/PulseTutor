@@ -1,0 +1,84 @@
+{
+  "scenario": "flash-event",
+  "interval_ms": 104999,
+  "target_ms": 300000,
+  "boot_lines": 1,
+  "continuous": true,
+  "available_at_each_heart": true,
+  "first_measured_heart_ms": 5012,
+  "last_measured_heart_ms": 110011,
+  "heartbeats": 22,
+  "starts_sent": 11,
+  "starts_accepted": 10,
+  "prefill_timed_out": false,
+  "start_rejected": 0,
+  "completed_attempts": [
+    {
+      "id": 1,
+      "saved": true
+    },
+    {
+      "id": 2,
+      "saved": true
+    },
+    {
+      "id": 3,
+      "saved": true
+    },
+    {
+      "id": 4,
+      "saved": true
+    },
+    {
+      "id": 5,
+      "saved": true
+    },
+    {
+      "id": 6,
+      "saved": true
+    },
+    {
+      "id": 7,
+      "saved": true
+    },
+    {
+      "id": 8,
+      "saved": true
+    },
+    {
+      "id": 9,
+      "saved": true
+    },
+    {
+      "id": 10,
+      "saved": true
+    }
+  ],
+  "tap_events": 80,
+  "status_lines": 0,
+  "history_rows": 0,
+  "final_heartbeat": {
+    "t_ms": 110011,
+    "records": 8,
+    "imu": 1,
+    "tap_miss": 43917,
+    "cue_miss": 98837,
+    "adc_miss": 0,
+    "imu_miss": 11,
+    "busy_pm": 495,
+    "ore": 0,
+    "rx_drop": 0,
+    "out_drop": 0
+  },
+  "window_valid": false,
+  "history_exam": {
+    "score_rows": 80,
+    "complete_exports": 0,
+    "complete_rows": 0,
+    "unfinished_export": false,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  },
+  "crc_backed_saves": 10,
+  "save_sequence_valid": true
+}

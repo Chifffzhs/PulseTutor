@@ -1,0 +1,95 @@
+{
+  "flash_starts": 10,
+  "pairs": [
+    {
+      "flash_begin_ns": 11615975000,
+      "flash_end_ns": 11628173375,
+      "edge_ns": 11615975000,
+      "confirmation_ns": 11645212525,
+      "latency_us": 29237.525,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 26615659500,
+      "flash_end_ns": 26627888875,
+      "edge_ns": 26615659500,
+      "confirmation_ns": 26644900025,
+      "latency_us": 29240.525,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 36615451400,
+      "flash_end_ns": 36627730300,
+      "edge_ns": 36615451400,
+      "confirmation_ns": 36644691925,
+      "latency_us": 29240.525,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 46615243075,
+      "flash_end_ns": 46628555175,
+      "edge_ns": 46615243075,
+      "confirmation_ns": 46636734175,
+      "latency_us": 21491.1,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 56615073000,
+      "flash_end_ns": 56628380100,
+      "edge_ns": 56615073000,
+      "confirmation_ns": 56636526325,
+      "latency_us": 21453.325,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 66614827900,
+      "flash_end_ns": 66628204775,
+      "edge_ns": 66614827900,
+      "confirmation_ns": 66636317500,
+      "latency_us": 21489.6,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 76614620075,
+      "flash_end_ns": 76628029175,
+      "edge_ns": 76614620075,
+      "confirmation_ns": 76636111675,
+      "latency_us": 21491.6,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 86614409500,
+      "flash_end_ns": 86627853600,
+      "edge_ns": 86614409500,
+      "confirmation_ns": 86635911075,
+      "latency_us": 21501.575,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 96614203400,
+      "flash_end_ns": 96627643525,
+      "edge_ns": 96614203400,
+      "confirmation_ns": 96635688700,
+      "latency_us": 21485.3,
+      "confirmed_before_flash_end": false
+    },
+    {
+      "flash_begin_ns": 106613995325,
+      "flash_end_ns": 106628858175,
+      "edge_ns": 106613995325,
+      "confirmation_ns": 106636490100,
+      "latency_us": 22494.775,
+      "confirmed_before_flash_end": false
+    }
+  ],
+  "no_accept": [],
+  "no_injected_edge": [],
+  "latency_us": {
+    "n": 10,
+    "min": 21453.325,
+    "avg": 23912.585,
+    "p99": 29240.525,
+    "max": 29240.525
+  },
+  "over_18ms": 10
+}

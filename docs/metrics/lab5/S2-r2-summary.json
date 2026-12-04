@@ -1,0 +1,61 @@
+{
+  "window_valid": false,
+  "product_pass": false,
+  "boot_lines": 1,
+  "interval_ms": 1160009,
+  "heartbeats": 233,
+  "starts_sent": 38,
+  "starts_accepted": 38,
+  "attempts_completed": 37,
+  "attempts_saved": 37,
+  "failed_ids": [],
+  "last_counters": {
+    "t_ms": 1165021,
+    "records": 8,
+    "imu": 1,
+    "tap_miss": 509879,
+    "cue_miss": 1092304,
+    "adc_miss": 11,
+    "imu_miss": 38,
+    "busy_pm": 487,
+    "ore": 0,
+    "rx_drop": 0,
+    "out_drop": 0
+  },
+  "tap_latency_us": {
+    "n": 266,
+    "min": 13031.05,
+    "avg": 29912.260714285712,
+    "p99": 40799.45,
+    "max": 40800.475
+  },
+  "cue_error_ms": {
+    "n": 456,
+    "min": 0,
+    "avg": 8.293859649122806,
+    "p99": 19,
+    "max": 19
+  },
+  "status_reply_us": {
+    "n": 38,
+    "min": 1306,
+    "avg": 2619.4736842105262,
+    "p99": 3906,
+    "max": 3906
+  },
+  "flash_pulse_us": {
+    "n": 38,
+    "min": 11904.0,
+    "avg": 16896.48355263158,
+    "p99": 23955.5,
+    "max": 23955.5
+  },
+  "history": {
+    "score_rows": 296,
+    "complete_exports": 19,
+    "complete_rows": 1064,
+    "unfinished_export": true,
+    "ordered_unique_in_each_export": true,
+    "mismatched_rows": []
+  }
+}

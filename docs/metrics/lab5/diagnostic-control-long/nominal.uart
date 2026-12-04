@@ -1,0 +1,4 @@
+EXP BOOT
+EXP alarm a=30099 b=1 c=0
+EXP timeout a=31128 b=4 c=0
+EXP END
