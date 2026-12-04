@@ -1,14 +1,18 @@
 IMAGE ?= pulsetutor-stm32c0:lab1
 
-.PHONY: image build clean
+.PHONY: image toolchain build clean
 
 image:
 	docker build -t $(IMAGE) docker
 
-build: image
+toolchain:
+	docker image inspect "$(IMAGE)" >/dev/null 2>&1 || $(MAKE) image
+
+build: toolchain
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
 		make -C firmware all
+	python3 tools/seed-lab3-flash.py firmware/build/firmware.hex firmware/build/wokwi-lab3.hex --records 0
 
 clean:
 	$(MAKE) -C firmware clean
@@ -54,13 +58,19 @@ sanitize-product:
 	"$(HOST_BUILD)/sanitize_journal"
 
 .PHONY: build-lab4
-build-lab4: image
+build-lab4: toolchain
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
 		make -C firmware BUILD_DIR=build/lab4 PT_RUNTIME=4 all
 
 .PHONY: build-lab5-port
-build-lab5-port: image
+build-lab5-port: toolchain
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
-		make -C firmware BUILD_DIR=build/lab5-port PT_RUNTIME=5 all
+		make -C firmware BUILD_DIR=build/lab5-port PT_RUNTIME=5 PT_PORT_PROBE=1 all
+
+.PHONY: build-lab5
+build-lab5: toolchain
+	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
+		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
+		make -C firmware BUILD_DIR=build/lab5 PT_RUNTIME=5 all

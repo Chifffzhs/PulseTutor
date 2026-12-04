@@ -85,8 +85,18 @@ endif
 endif
 
 ifeq ($(PT_RUNTIME),5)
-C_SOURCES += Platform/pt_qp_smoke.c Middlewares/QPC/ports/freertos/qf_port.c
+C_SOURCES += Middlewares/QPC/ports/freertos/qf_port.c
 C_SOURCES += $(filter-out %/qf_actq.c,$(wildcard Middlewares/QPC/src/qf/*.c))
+ifeq ($(PT_PORT_PROBE),1)
+ifneq ($(PT_QP_DIAGNOSTIC),)
+C_SOURCES += Platform/pt_qp_diagnostic.c
+else
+C_SOURCES += Platform/pt_qp_smoke.c
+endif
+else
+C_SOURCES := $(filter-out Platform/pt_lab3.c,$(C_SOURCES))
+C_SOURCES += Platform/pt_lab5.c Platform/pt_format.c
+endif
 endif
 
 # ASM sources
@@ -137,6 +147,15 @@ AS_DEFS =
 C_DEFS =  \
 -DUSE_HAL_DRIVER \
 -DSTM32C031xx
+ifneq ($(PT_FLASH_ERASE_PROBE),)
+C_DEFS += -DPT_FLASH_ERASE_PROBE
+endif
+ifneq ($(PT_PENDSV_TIMING),)
+C_DEFS += -DPT_PENDSV_TIMING
+endif
+ifneq ($(PT_QP_FAULT_TRACE),)
+C_DEFS += -DPT_QP_FAULT_TRACE
+endif
 
 
 # AS includes
@@ -175,6 +194,18 @@ endif
 
 ifeq ($(PT_RUNTIME),5)
 C_INCLUDES += -IMiddlewares/QPC/include -IMiddlewares/QPC/ports/freertos
+ifeq ($(PT_PORT_PROBE),1)
+C_DEFS += -DPT_PORT_PROBE=1
+ifneq ($(PT_QP_DIAGNOSTIC),)
+C_DEFS += -DPT_QP_DIAGNOSTIC=$(PT_QP_DIAGNOSTIC)
+endif
+else
+CFLAGS += -flto
+LDFLAGS_EXTRA += -flto -Wl,--defsym=__pt_runtime_heap=0,--defsym=__pt_runtime_msp=0x500
+ifeq ($(PT_QP_COMPARE_MUTEX),1)
+C_DEFS += -DPT_QP_COMPARE_MUTEX=1
+endif
+endif
 endif
 
 # compile gcc flags
@@ -200,7 +231,7 @@ LDSCRIPT = STM32C031C6Tx_FLASH.ld
 # libraries
 LIBS = -lc -lm -lnosys 
 LIBDIR = 
-LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
+LDFLAGS = $(MCU) -specs=nano.specs $(LDFLAGS_EXTRA) -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
 
 # default action: build all
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
@@ -217,7 +248,7 @@ OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.s=.o)))
 vpath %.s $(sort $(dir $(ASM_SOURCES)))
 
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR) 
-	$(CC) -c $(CFLAGS) -Wa,-a,-ad,-alms=$(BUILD_DIR)/$(notdir $(<:.c=.lst)) $< -o $@
+	$(CC) -c $(CFLAGS) $(if $(findstring -flto,$(CFLAGS)),,-Wa$(comma)-a$(comma)-ad$(comma)-alms=$(BUILD_DIR)/$(notdir $(<:.c=.lst))) $< -o $@
 
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
@@ -257,4 +288,9 @@ LDFLAGS += -Wl,--print-memory-usage
 
 ifeq ($(PT_RUNTIME),4)
 $(addprefix $(BUILD_DIR)/,pt_lab3.o pt_board3.o pt_round.o pt_journal.o pt_freertos.o): CFLAGS += -Os
+endif
+
+comma := ,
+ifeq ($(PT_RUNTIME),5)
+$(addprefix $(BUILD_DIR)/,port.o portasm.o sysmem.o syscalls.o): CFLAGS += -fno-lto
 endif
